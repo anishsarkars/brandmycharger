@@ -4,16 +4,16 @@ import { useState } from "react";
 
 // Mock data for initial UI
 const MOCK_SPOTS = [
-  { id: 1, name: "Front Premium", currentBid: 50, bidder: "BrandMyCharger", status: "claimed" },
-  { id: 2, name: "Front Bottom L", currentBid: 20, bidder: "Acme Corp", status: "claimed" },
-  { id: 3, name: "Front Bottom R", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 4, name: "Right Side Top", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 5, name: "Right Side Bottom", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 6, name: "Left Side Top", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 7, name: "Left Side Bottom", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 8, name: "Top Center", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 9, name: "Back Above Plug", currentBid: 10, bidder: "Placeholder", status: "available" },
-  { id: 10, name: "Back Top", currentBid: 10, bidder: "Placeholder", status: "available" },
+  { id: 1, name: "Front Premium", currentBid: 0, bidder: null, logo: null },
+  { id: 2, name: "Front Bottom L", currentBid: 0, bidder: null, logo: null },
+  { id: 3, name: "Front Bottom R", currentBid: 0, bidder: null, logo: null },
+  { id: 4, name: "Right Side Top", currentBid: 0, bidder: null, logo: null },
+  { id: 5, name: "Right Side Bottom", currentBid: 0, bidder: null, logo: null },
+  { id: 6, name: "Left Side Top", currentBid: 0, bidder: null, logo: null },
+  { id: 7, name: "Left Side Bottom", currentBid: 0, bidder: null, logo: null },
+  { id: 8, name: "Top Center", currentBid: 0, bidder: null, logo: null },
+  { id: 9, name: "Back Above Plug", currentBid: 0, bidder: null, logo: null },
+  { id: 10, name: "Back Top", currentBid: 0, bidder: null, logo: null },
 ];
 
 export default function SpotList() {
@@ -58,14 +58,18 @@ export default function SpotList() {
             <h3 className="font-bold text-gray-900 text-lg truncate">
               {spot.name}
             </h3>
-            <p className="text-gray-500 text-sm truncate mb-1">
-              {spot.status === "claimed" ? `Currently sponsored by ${spot.bidder}` : "This spot is available for your brand!"}
-            </p>
+            {spot.bidder ? (
+              <p className="text-gray-500 text-sm truncate">
+                Current: <span className="font-semibold text-black">${spot.currentBid}</span> by {spot.bidder}
+              </p>
+            ) : (
+              <p className="text-green-600 font-semibold text-sm">Available (Min $10)</p>
+            )}
             <div className="flex items-center gap-2 text-xs text-gray-400 font-medium">
-              <span>{spot.status === "claimed" ? "active" : "waiting"}</span>
+              <span>{spot.bidder ? "active" : "waiting"}</span>
               <span className="w-1 h-1 rounded-full bg-gray-300"></span>
-              <span className={spot.status === "claimed" ? "text-green-500" : "text-gray-400"}>
-                {spot.status === "claimed" ? "Live on charger" : "Open for bids"}
+              <span className={spot.bidder ? "text-green-500" : "text-gray-400"}>
+                {spot.bidder ? "Live on charger" : "Open for bids"}
               </span>
             </div>
           </div>

@@ -23,7 +23,8 @@ export default function BidModal() {
       setSpotId(customEvent.detail.spotId);
       setCurrentBid(customEvent.detail.currentBid);
       setSpotName(customEvent.detail.spotName);
-      setBidAmount((customEvent.detail.currentBid + 1).toString());
+      const minBidForSpot = customEvent.detail.currentBid === 0 ? 10 : customEvent.detail.currentBid + 1;
+      setBidAmount(minBidForSpot.toString());
       setIsOpen(true);
       setError("");
     };
@@ -37,10 +38,12 @@ export default function BidModal() {
     setSpotId(null);
   };
 
+  const minBid = currentBid === 0 ? 10 : currentBid + 1;
+
   const handleCheckout = async () => {
     const amount = parseFloat(bidAmount);
-    if (isNaN(amount) || amount <= currentBid) {
-      setError(`Bid must be greater than current bid ($${currentBid})`);
+    if (isNaN(amount) || amount < minBid) {
+      setError(`Minimum bid for this spot is $${minBid}`);
       return;
     }
 
@@ -75,9 +78,15 @@ export default function BidModal() {
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
       <div className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl transform transition-all">
         <h3 className="text-xl font-bold mb-2">Bid on {spotName}</h3>
-        <p className="text-gray-500 text-sm mb-6">
-          The highest bid right now is <span className="font-bold text-black">${currentBid}</span>.
-        </p>
+        {currentBid === 0 ? (
+          <p className="text-gray-500 text-sm mb-6">
+            This spot is currently <span className="font-bold text-green-600">available</span>! Minimum starting bid is $10.
+          </p>
+        ) : (
+          <p className="text-gray-500 text-sm mb-6">
+            The highest bid right now is <span className="font-bold text-black">${currentBid}</span>.
+          </p>
+        )}
         
         <div className="mb-6">
           <label className="block text-sm font-bold text-gray-700 mb-2">Your Bid Amount ($)</label>
@@ -86,7 +95,7 @@ export default function BidModal() {
             value={bidAmount}
             onChange={(e) => setBidAmount(e.target.value)}
             className="w-full text-2xl font-black bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            min={currentBid + 1}
+            min={minBid}
             step="1"
           />
           {error && <p className="text-red-500 text-sm mt-2 font-medium">{error}</p>}

@@ -6,16 +6,16 @@ import { RoundedBox, Decal, Html } from "@react-three/drei";
 import * as THREE from "three";
 
 const SPOTS = [
-  { id: 1, position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5, name: "Front Premium", currentBid: 50 },
-  { id: 2, position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2, name: "Front Bottom L", currentBid: 20 },
-  { id: 3, position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2, name: "Front Bottom R", currentBid: 10 },
-  { id: 4, position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3, name: "Right Side Top", currentBid: 10 },
-  { id: 5, position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3, name: "Right Side Bottom", currentBid: 10 },
-  { id: 6, position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3, name: "Left Side Top", currentBid: 10 },
-  { id: 7, position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3, name: "Left Side Bottom", currentBid: 10 },
-  { id: 8, position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3, name: "Top Center", currentBid: 10 },
-  { id: 9, position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3, name: "Back Above Plug", currentBid: 10 },
-  { id: 10, position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3, name: "Back Top", currentBid: 10 },
+  { id: 1, position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5, name: "Front Premium", currentBid: 0 },
+  { id: 2, position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2, name: "Front Bottom L", currentBid: 0 },
+  { id: 3, position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2, name: "Front Bottom R", currentBid: 0 },
+  { id: 4, position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3, name: "Right Side Top", currentBid: 0 },
+  { id: 5, position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3, name: "Right Side Bottom", currentBid: 0 },
+  { id: 6, position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3, name: "Left Side Top", currentBid: 0 },
+  { id: 7, position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3, name: "Left Side Bottom", currentBid: 0 },
+  { id: 8, position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3, name: "Top Center", currentBid: 0 },
+  { id: 9, position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3, name: "Back Above Plug", currentBid: 0 },
+  { id: 10, position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3, name: "Back Top", currentBid: 0 },
 ] as const;
 
 export default function ChargerModel() {
@@ -81,12 +81,14 @@ export default function ChargerModel() {
             >
               <div className="bg-white rounded-full shadow-lg border border-gray-200 flex items-center gap-3 px-4 py-2 pointer-events-auto transform -translate-y-12">
                 <div className="w-2 h-2 rounded-full bg-red-500 shrink-0"></div>
-                <span className="font-bold text-gray-800 uppercase tracking-wide text-xs whitespace-nowrap">
+                <span className="font-bold text-gray-900 truncate max-w-[120px] leading-tight">
                   {spot.name}
                 </span>
-                <span className="font-black text-black text-sm">
-                  ${spot.currentBid}
+                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${spot.currentBid === 0 ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}`}>
+                  {spot.currentBid === 0 ? "Available" : `$${spot.currentBid}`}
                 </span>
+              </div>
+              <div className="flex items-center gap-2 mt-1">
                 <button 
                   onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
                   className="bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow-sm ml-1 whitespace-nowrap"
