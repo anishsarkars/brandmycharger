@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import DodoPayments from "dodopayments";
 import prisma from "@/lib/prisma";
 
@@ -43,6 +44,9 @@ export async function POST(request: Request) {
       }
     });
 
+    const cookieStore = await cookies();
+    const visitorIdFromCookie = cookieStore.get("datafast_visitor_id")?.value;
+
     const session = await dodopayments.checkoutSessions.create({
       billing_address: {
         city: "San Francisco",
@@ -66,6 +70,7 @@ export async function POST(request: Request) {
       metadata: {
         bidId: bid.id,
         spotId: spotId,
+        ...(visitorIdFromCookie ? { datafast_visitor_id: visitorIdFromCookie } : {})
       },
     });
 
