@@ -6,16 +6,16 @@ import { RoundedBox, Decal, Html, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 const SPOT_GEOMETRY: Record<number, { position: number[], rotation: number[], scale: number }> = {
-  1: { position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5 },
-  2: { position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
-  3: { position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
-  4: { position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
-  5: { position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
-  6: { position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
-  7: { position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
-  8: { position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3 },
-  9: { position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
-  10: { position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
+  1: { position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.35 },
+  2: { position: [-0.22, -0.25, 0.41], rotation: [0, 0, 0], scale: 0.15 },
+  3: { position: [0.22, -0.25, 0.41], rotation: [0, 0, 0], scale: 0.15 },
+  4: { position: [0.41, 0.15, 0], rotation: [0, Math.PI / 2, 0], scale: 0.2 },
+  5: { position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.2 },
+  6: { position: [-0.41, 0.15, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.2 },
+  7: { position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.2 },
+  8: { position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.2 },
+  9: { position: [0, -0.15, -0.41], rotation: [0, Math.PI, 0], scale: 0.2 },
+  10: { position: [0, 0.25, -0.41], rotation: [0, Math.PI, 0], scale: 0.2 },
 };
 
 type SpotData = {
@@ -31,11 +31,23 @@ type SpotData = {
   status: string;
 };
 
+function TextureMaterial({ logo }: { logo: string }) {
+  const texture = useLoader(THREE.TextureLoader, logo) as THREE.Texture;
+  return (
+    <meshStandardMaterial 
+      map={texture}
+      color="#ffffff"
+      polygonOffset
+      polygonOffsetFactor={-1} 
+      transparent
+      opacity={1}
+      roughness={0.2}
+    />
+  );
+}
+
 // Component to handle individual decal textures safely
 function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHoveredSpot }: any) {
-  // Only try to load texture if logo exists
-  const texture = spot.logo ? useLoader(THREE.TextureLoader, spot.logo) as THREE.Texture : null;
-
   return (
     <Decal
       position={geo.position as [number, number, number]}
@@ -59,15 +71,18 @@ function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHover
         setActiveSpot(activeSpot === spot.id ? null : spot.id);
       }}
     >
-      <meshStandardMaterial 
-        map={texture}
-        color={texture ? "#ffffff" : (hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF")}
-        polygonOffset
-        polygonOffsetFactor={-1} 
-        transparent
-        opacity={texture ? 1 : 0.8}
-        roughness={0.2}
-      />
+      {spot.logo ? (
+        <TextureMaterial logo={spot.logo} />
+      ) : (
+        <meshStandardMaterial 
+          color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
+          polygonOffset
+          polygonOffsetFactor={-1} 
+          transparent
+          opacity={0.7}
+          roughness={0.2}
+        />
+      )}
     </Decal>
   );
 }
