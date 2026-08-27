@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
-import crypto from "crypto";
-// import prisma from "@/lib/prisma"; // Uncomment when DB is ready
+import DodoPayments from "dodopayments";
+
+const dodo = new DodoPayments({
+  bearerToken: process.env.DODO_API_KEY || "", 
+  environment: process.env.DODO_ENVIRONMENT === "live_mode" ? "live_mode" : "test_mode",
+});
 
 export async function POST(request: Request) {
   try {
     const rawBody = await request.text();
-    const signature = request.headers.get("x-dodo-signature") || request.headers.get("webhook-signature");
+    const headers = Object.fromEntries(request.headers);
     const webhookSecret = process.env.DODO_WEBHOOK_SECRET;
 
     if (!webhookSecret) {
@@ -13,28 +17,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Configuration error" }, { status: 500 });
     }
 
-    if (!signature) {
-      return NextResponse.json({ error: "Missing signature" }, { status: 400 });
+    let event;
+    try {
+      event = await dodo.webhooks.unwrap(rawBody, { headers, key: webhookSecret });
+    } catch (err: any) {
+      console.warn("Signature mismatch or unwrapping failed:", err.message);
+      return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
     }
 
-    // Typical Webhook Verification (this may vary based on DodoPayments exact spec)
-    // Most providers use HMAC SHA-256
-    const hmac = crypto.createHmac("sha256", webhookSecret);
-    const calculatedSignature = hmac.update(rawBody).digest("hex");
-
-    // Some SDKs provide their own verification method like:
-    // dodopayments.webhooks.verify(rawBody, signature, webhookSecret);
-    
-    // Fallback naive check if they are identical (adjust if Dodo uses a `t=123,v1=abc` format)
-    if (signature !== calculatedSignature && !signature.includes(calculatedSignature)) {
-      console.warn("Signature mismatch. Received:", signature);
-      // In production, reject if mismatch:
-      // return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-    }
-
-    const event = JSON.parse(rawBody);
-
-    console.log("Received webhook event:", event.type || event.event);
+    console.log("Received webhook event:", event.type || (event as any).event);
 
     if (event.type === "payment.succeeded" || event.event === "payment.succeeded") {
       const paymentData = event.data;
