@@ -17,41 +17,82 @@ const MOCK_SPOTS = [
 ];
 
 export default function SpotList() {
+  const [isLoading, setIsLoading] = useState<number | null>(null);
+
+  const handleCheckout = async (spotId: number, amount: number) => {
+    try {
+      setIsLoading(spotId);
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          spotId: spotId.toString(),
+          amount: amount,
+          brandName: "My Brand",
+          websiteUrl: "https://example.com",
+          logoUrl: "https://example.com/logo.png",
+        }),
+      });
+
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        alert("Failed to start checkout: " + (data.error || "Unknown error"));
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error starting checkout");
+    } finally {
+      setIsLoading(null);
+    }
+  };
+
   return (
-    <div className="w-full flex flex-col gap-6">
-      {MOCK_SPOTS.map((spot) => (
-        <div key={spot.id} className="w-full">
-          <h3 className="text-sm font-bold text-gray-800 mb-2">{spot.name}</h3>
+    <div className="w-full max-w-3xl mx-auto space-y-4">
+      <div className="flex items-center justify-center mb-6">
+        <span className="bg-white border border-gray-200 text-gray-500 text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full">
+          All Spots
+        </span>
+      </div>
+
+      {MOCK_SPOTS.map((spot, index) => (
+        <div 
+          key={spot.id} 
+          onClick={() => handleCheckout(spot.id, spot.currentBid + 10)}
+          className={`bg-white border border-gray-200 rounded-3xl p-5 flex items-center gap-5 hover:shadow-md transition-all cursor-pointer ${isLoading === spot.id ? 'opacity-50 pointer-events-none' : ''}`}
+        >
+          {/* Rank/Number Bubble */}
+          <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm shrink-0">
+            #{index + 1}
+          </div>
           
-          <div className="bg-white border border-gray-200 rounded-xl p-4 flex items-center justify-between shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center overflow-hidden border border-gray-200">
-                {spot.status === "claimed" ? (
-                  <div className="w-full h-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">
-                    {spot.bidder.substring(0, 2).toUpperCase()}
-                  </div>
-                ) : (
-                  <span className="text-gray-400 text-xs">Logo</span>
-                )}
-              </div>
-              <div>
-                <p className="font-bold text-gray-900">{spot.status === 'claimed' ? spot.bidder : 'Available'}</p>
-                <p className="text-xs text-gray-500">
-                  {spot.status === 'claimed' ? 'Current holder' : 'Starting bid'}
-                </p>
-              </div>
+          {/* Mock Logo / Icon Box */}
+          <div className="w-14 h-14 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center shrink-0 overflow-hidden">
+            <span className="text-2xl">🔌</span>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 min-w-0">
+            <h3 className="font-bold text-gray-900 text-lg truncate">
+              {spot.name}
+            </h3>
+            <p className="text-gray-500 text-sm truncate mb-1">
+              {spot.status === "claimed" ? `Currently sponsored by ${spot.bidder}` : "This spot is available for your brand!"}
+            </p>
+            <div className="flex items-center gap-2 text-xs text-gray-400 font-medium">
+              <span>{spot.status === "claimed" ? "active" : "waiting"}</span>
+              <span className="w-1 h-1 rounded-full bg-gray-300"></span>
+              <span className={spot.status === "claimed" ? "text-green-500" : "text-gray-400"}>
+                {spot.status === "claimed" ? "Live on charger" : "Open for bids"}
+              </span>
             </div>
-            
-            <div className="flex items-center gap-6">
-              <div className="text-right">
-                <p className="font-bold text-lg leading-none">${spot.currentBid}</p>
-                {spot.status === 'claimed' && (
-                  <p className="text-[10px] text-gray-400 mt-1">Min. ${spot.currentBid + 1} to outbid</p>
-                )}
-              </div>
-              <button className="border border-red-500 text-red-500 hover:bg-red-50 font-medium px-4 py-2 rounded-full text-sm transition-colors min-w-[100px]">
-                Claim ${spot.status === 'claimed' ? spot.currentBid + 1 : spot.currentBid}
-              </button>
+          </div>
+
+          {/* Price */}
+          <div className="text-right shrink-0 pl-4">
+            <div className="font-black text-3xl tracking-tight text-gray-900">
+              ${spot.currentBid}
             </div>
           </div>
         </div>
