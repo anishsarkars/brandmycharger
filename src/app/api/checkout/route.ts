@@ -48,17 +48,6 @@ export async function POST(request: Request) {
     const visitorIdFromCookie = cookieStore.get("datafast_visitor_id")?.value;
 
     const session = await dodopayments.checkoutSessions.create({
-      billing_address: {
-        city: "San Francisco",
-        country: "US",
-        state: "CA",
-        street: "Market Street",
-        zipcode: "94105",
-      },
-      customer: {
-        email: "bidder@example.com",
-        name: "Anonymous Bidder",
-      },
       product_cart: [
         {
           product_id: "pdt_0Nlvreoxy8YXlYqbpZJOe",
