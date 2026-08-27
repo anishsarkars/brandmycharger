@@ -43,6 +43,7 @@ export async function POST(request: Request) {
         },
       ],
       return_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/success?bid_id=${tempBidId}`,
+      payment_link: true,
       metadata: {
         bidId: tempBidId,
         spotId,
