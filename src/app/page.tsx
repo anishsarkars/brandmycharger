@@ -1,6 +1,7 @@
 import ChargerScene from "@/components/charger/ChargerScene";
 import SpotList from "@/components/auction/SpotList";
 import BidModal from "@/components/auction/BidModal";
+import LiveStats from "@/components/auction/LiveStats";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
 
       <main className="flex flex-col items-center flex-1 px-6 max-w-5xl mx-auto w-full mt-2">
         {/* Stats */}
-        {/* TODO: Add real dynamic stats when backend supports it */ }
+        <LiveStats />
 
         {/* Hero Copy */}
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-2">
