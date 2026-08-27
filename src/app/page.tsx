@@ -2,6 +2,7 @@ import ChargerScene from "@/components/charger/ChargerScene";
 import SpotList from "@/components/auction/SpotList";
 import BidModal from "@/components/auction/BidModal";
 import LiveStats from "@/components/auction/LiveStats";
+import FAQ from "@/components/FAQ";
 
 export default function Home() {
   return (
@@ -34,24 +35,7 @@ export default function Home() {
         </div>
 
         {/* FAQ Section */}
-        <div className="w-full mt-24 px-6 max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold mb-8">Questions & Answers</h2>
-          
-          <div className="border-t border-gray-200">
-            <div className="py-4 border-b border-gray-200 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition-colors px-2">
-              <span className="font-medium">What is this?</span>
-              <span className="text-gray-400">+</span>
-            </div>
-            <div className="py-4 border-b border-gray-200 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition-colors px-2">
-              <span className="font-medium">How do I get my logo on the charger?</span>
-              <span className="text-gray-400">+</span>
-            </div>
-            <div className="py-4 border-b border-gray-200 flex justify-between items-center cursor-pointer hover:bg-gray-50 transition-colors px-2">
-              <span className="font-medium">What happens if someone outbids me?</span>
-              <span className="text-gray-400">+</span>
-            </div>
-          </div>
-        </div>
+        <FAQ />
       </main>
 
       {/* Footer */}
@@ -61,6 +45,18 @@ export default function Home() {
       </footer>
 
       <BidModal />
+      
+      {/* Floating Badge */}
+      <a 
+        href="https://x.com/anishsarkars" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 bg-white/90 backdrop-blur-md shadow-lg border border-gray-200 text-sm font-semibold px-4 py-2.5 rounded-full z-50 hover:scale-105 transition-transform hover:shadow-xl text-gray-800 flex items-center gap-2"
+      >
+        Made by Anish.
+        <span className="text-gray-400 font-normal">x</span>
+        <span className="text-blue-600">@anishsarkars</span>
+      </a>
     </div>
   );
 }
