@@ -1,8 +1,7 @@
 "use client";
-
 import { useRef, useState, useEffect } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
-import { RoundedBox, Decal, Html, useTexture } from "@react-three/drei";
+import { RoundedBox, Decal, Html, Text } from "@react-three/drei";
 import * as THREE from "three";
 
 const SPOT_GEOMETRY: Record<number, { position: number[], rotation: number[], scale: number }> = {
@@ -48,6 +47,36 @@ function TextureMaterial({ logo }: { logo: string }) {
 
 // Component to handle individual decal textures safely
 function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHoveredSpot }: any) {
+  if (!spot.logo && spot.bidder) {
+    return (
+      <Text
+        position={geo.position as [number, number, number]}
+        rotation={geo.rotation as [number, number, number]}
+        fontSize={geo.scale * 0.35}
+        color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#111827"}
+        anchorX="center"
+        anchorY="middle"
+        font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2"
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          document.body.style.cursor = 'pointer';
+          setHoveredSpot(spot.id);
+        }}
+        onPointerOut={() => {
+          document.body.style.cursor = 'auto';
+          setHoveredSpot(null);
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (spot.websiteUrl) window.open(spot.websiteUrl, "_blank");
+          setActiveSpot(activeSpot === spot.id ? null : spot.id);
+        }}
+      >
+        {spot.bidder}
+      </Text>
+    );
+  }
+
   return (
     <Decal
       position={geo.position as [number, number, number]}
