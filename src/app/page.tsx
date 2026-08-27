@@ -21,16 +21,23 @@ export default function Home() {
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-2">
           Put your logo on <span className="text-blue-600">the charger</span>.
         </h1>
-        <p className="text-gray-500 font-medium text-center bg-white/50 backdrop-blur-sm px-4 py-1 rounded-full mb-12">
+        <p className="text-gray-500 font-medium text-center bg-white/50 backdrop-blur-sm px-4 py-1 rounded-full mb-6">
           <span className="font-bold text-black">10</span> limited spots · live auction, highest bidder gets the spot
         </p>
+
+        <a 
+          href="#spots" 
+          className="bg-black text-white px-8 py-3.5 rounded-full font-bold shadow-lg shadow-black/20 hover:scale-105 active:scale-95 transition-all mb-12 flex items-center gap-2"
+        >
+          Claim a slot for $10 ⚡️
+        </a>
 
         {/* 3D Model Area */}
         <div className="w-full h-[400px] md:h-[500px] mb-8 relative cursor-grab active:cursor-grabbing">
           <ChargerScene />
         </div>
         
-        <div className="w-full">
+        <div id="spots" className="w-full scroll-mt-8">
           <SpotList />
         </div>
 

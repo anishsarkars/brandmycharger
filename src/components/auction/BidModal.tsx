@@ -101,7 +101,7 @@ export default function BidModal() {
           {error && <p className="text-red-500 text-sm mt-2 font-medium">{error}</p>}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex gap-3">
           <button 
             disabled={isLoading}
             onClick={close}
@@ -117,6 +117,10 @@ export default function BidModal() {
             {isLoading ? "Loading..." : "Continue"}
           </button>
         </div>
+
+        <p className="text-xs text-gray-400 text-center mt-4">
+          You'll pay the displayed amount securely, then add your brand details on the confirmation page.
+        </p>
       </div>
     </div>
   );
