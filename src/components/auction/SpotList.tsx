@@ -17,35 +17,16 @@ const MOCK_SPOTS = [
 ];
 
 export default function SpotList() {
-  const [isLoading, setIsLoading] = useState<number | null>(null);
-
-  const handleCheckout = async (spotId: number, amount: number) => {
-    try {
-      setIsLoading(spotId);
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          spotId: spotId.toString(),
-          amount: amount,
-          brandName: "My Brand",
-          websiteUrl: "https://example.com",
-          logoUrl: "https://example.com/logo.png",
-        }),
-      });
-
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        alert("Failed to start checkout: " + (data.error || "Unknown error"));
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Error starting checkout");
-    } finally {
-      setIsLoading(null);
-    }
+  const handleCheckout = (spotId: number, currentBid: number, spotName: string) => {
+    window.dispatchEvent(
+      new CustomEvent("openBidModal", {
+        detail: {
+          spotId,
+          currentBid,
+          spotName
+        }
+      })
+    );
   };
 
   return (
@@ -59,8 +40,8 @@ export default function SpotList() {
       {MOCK_SPOTS.map((spot, index) => (
         <div 
           key={spot.id} 
-          onClick={() => handleCheckout(spot.id, spot.currentBid + 10)}
-          className={`bg-white border border-gray-200 rounded-3xl p-5 flex items-center gap-5 hover:shadow-md transition-all cursor-pointer ${isLoading === spot.id ? 'opacity-50 pointer-events-none' : ''}`}
+          onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
+          className={`bg-white border border-gray-200 rounded-3xl p-5 flex items-center gap-5 hover:shadow-md transition-all cursor-pointer`}
         >
           {/* Rank/Number Bubble */}
           <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm shrink-0">

@@ -8,9 +8,9 @@ export async function POST(request: Request) {
   });
 
   try {
-    const { spotId, amount, brandName, websiteUrl, logoUrl } = await request.json();
+    const { spotId, amount } = await request.json();
 
-    if (!spotId || !amount || !brandName) {
+    if (!spotId || !amount) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
@@ -33,11 +33,11 @@ export async function POST(request: Request) {
       },
       customer: {
         email: "bidder@example.com",
-        name: brandName,
+        name: "Anonymous Bidder",
       },
       product_cart: [
         {
-          product_id: process.env.DODO_PRODUCT_ID || "",
+          product_id: "pdt_0Nlvreoxy8YXlYqbpZJOe",
           quantity: 1,
           amount: Math.round(amount * 100), // Convert to cents if required by Dodo API, adjust based on SDK
         },
@@ -46,9 +46,6 @@ export async function POST(request: Request) {
       metadata: {
         bidId: tempBidId,
         spotId,
-        brandName,
-        websiteUrl,
-        logoUrl,
       },
     });
 

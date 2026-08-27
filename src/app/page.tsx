@@ -1,5 +1,6 @@
 import ChargerScene from "@/components/charger/ChargerScene";
 import SpotList from "@/components/auction/SpotList";
+import BidModal from "@/components/auction/BidModal";
 
 export default function Home() {
   return (
@@ -73,6 +74,8 @@ export default function Home() {
         <p className="mb-2 text-black font-semibold">BrandMyCharger</p>
         <p>This is a live auction experiment.</p>
       </footer>
+
+      <BidModal />
     </div>
   );
 }

@@ -22,35 +22,17 @@ export default function ChargerModel() {
   const group = useRef<THREE.Group>(null);
   const [hoveredSpot, setHoveredSpot] = useState<number | null>(null);
   const [activeSpot, setActiveSpot] = useState<number | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleCheckout = async (spotId: number, amount: number) => {
-    try {
-      setIsLoading(true);
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          spotId: spotId.toString(),
-          amount: amount,
-          brandName: "My Brand", // In a full implementation, we'd open a modal to collect this first
-          websiteUrl: "https://example.com",
-          logoUrl: "https://example.com/logo.png",
-        }),
-      });
-
-      const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        alert("Failed to start checkout: " + (data.error || "Unknown error"));
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Error starting checkout");
-    } finally {
-      setIsLoading(false);
-    }
+  const handleCheckout = (spotId: number, currentBid: number, spotName: string) => {
+    window.dispatchEvent(
+      new CustomEvent("openBidModal", {
+        detail: {
+          spotId,
+          currentBid,
+          spotName
+        }
+      })
+    );
   };
 
   return (
@@ -106,11 +88,10 @@ export default function ChargerModel() {
                   ${spot.currentBid}
                 </span>
                 <button 
-                  disabled={isLoading}
-                  onClick={() => handleCheckout(spot.id, spot.currentBid + 10)}
-                  className="bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow-sm disabled:opacity-50 ml-1 whitespace-nowrap"
+                  onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
+                  className="bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow-sm ml-1 whitespace-nowrap"
                 >
-                  {isLoading ? "Loading..." : `Claim $${spot.currentBid + 10}`}
+                  Claim
                 </button>
               </div>
             </Html>
