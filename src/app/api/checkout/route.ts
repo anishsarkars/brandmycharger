@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import DodoPayments from "dodopayments";
 
-const dodopayments = new DodoPayments({
-  bearerToken: process.env.DODO_API_KEY,
-  environment: process.env.DODO_ENVIRONMENT === "live_mode" ? "live_mode" : "test_mode",
-});
-
 export async function POST(request: Request) {
+  const dodopayments = new DodoPayments({
+    bearerToken: process.env.DODO_API_KEY || "", // Provide fallback to prevent SDK throw
+    environment: process.env.DODO_ENVIRONMENT === "live_mode" ? "live_mode" : "test_mode",
+  });
+
   try {
     const { spotId, amount, brandName, websiteUrl, logoUrl } = await request.json();
 
