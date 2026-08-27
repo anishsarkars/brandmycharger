@@ -89,17 +89,19 @@ export async function GET() {
     }
 
     const formattedSpots = spots.map(spot => {
-      const topBid = spot.bids[0];
+      const verifiedBids = spot.bids.filter(b => b.status === "verified");
+      const highestBid = verifiedBids.sort((a, b) => b.amount - a.amount)[0];
+      
       return {
         id: spot.id,
         spotNumber: spot.spotNumber,
         name: spot.name,
         description: spot.description,
-        currentBid: spot.currentBid,
+        currentBid: highestBid ? highestBid.amount : spot.currentBid,
         minimumBid: spot.minimumBid,
-        bidder: topBid?.bidder?.brandName || null,
-        logo: topBid?.bidder?.logoUrl || null,
-        websiteUrl: topBid?.bidder?.websiteUrl || null,
+        bidder: highestBid ? highestBid.bidder.brandName : null,
+        logo: highestBid ? highestBid.bidder.logoUrl : null,
+        websiteUrl: highestBid ? highestBid.bidder.websiteUrl : null,
         status: spot.status
       };
     });
