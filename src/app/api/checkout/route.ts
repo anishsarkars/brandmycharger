@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     });
 
     const session = await dodopayments.checkoutSessions.create({
-      billing: {
+      billing_address: {
         city: "San Francisco",
         country: "US",
         state: "CA",
