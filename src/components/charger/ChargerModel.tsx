@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
-import { RoundedBox, Decal, Html, Text } from "@react-three/drei";
+import { RoundedBox, Decal, Html } from "@react-three/drei";
 import * as THREE from "three";
 
 const SPOT_GEOMETRY: Record<number, { position: number[], rotation: number[], scale: number }> = {
@@ -45,37 +45,39 @@ function TextureMaterial({ logo }: { logo: string }) {
   );
 }
 
+function TextTextureMaterial({ text }: { text: string }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = "#000000";
+      ctx.font = "bold 70px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 256, 256);
+    }
+    return new THREE.CanvasTexture(canvas);
+  }, [text]);
+
+  return (
+    <meshStandardMaterial 
+      map={texture}
+      color="#ffffff"
+      polygonOffset
+      polygonOffsetFactor={-1} 
+      transparent
+      opacity={1}
+      roughness={0.2}
+    />
+  );
+}
+
 // Component to handle individual decal textures safely
 function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHoveredSpot }: any) {
-  if (!spot.logo && spot.bidder) {
-    return (
-      <Text
-        position={geo.position as [number, number, number]}
-        rotation={geo.rotation as [number, number, number]}
-        fontSize={geo.scale * 0.35}
-        color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#111827"}
-        anchorX="center"
-        anchorY="middle"
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          document.body.style.cursor = 'pointer';
-          setHoveredSpot(spot.id);
-        }}
-        onPointerOut={() => {
-          document.body.style.cursor = 'auto';
-          setHoveredSpot(null);
-        }}
-        onClick={(e) => {
-          e.stopPropagation();
-          if (spot.websiteUrl) window.open(spot.websiteUrl, "_blank");
-          setActiveSpot(activeSpot === spot.id ? null : spot.id);
-        }}
-      >
-        {spot.bidder}
-      </Text>
-    );
-  }
-
   return (
     <Decal
       position={geo.position as [number, number, number]}
@@ -92,8 +94,7 @@ function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHover
       }}
       onClick={(e) => {
         e.stopPropagation();
-        if (spot.websiteUrl && spot.logo) {
-          // If it has a logo and link, open the link!
+        if (spot.websiteUrl && (spot.logo || spot.bidder)) {
           window.open(spot.websiteUrl, "_blank");
         }
         setActiveSpot(activeSpot === spot.id ? null : spot.id);
@@ -101,6 +102,8 @@ function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHover
     >
       {spot.logo ? (
         <TextureMaterial logo={spot.logo} />
+      ) : spot.bidder ? (
+        <TextTextureMaterial text={spot.bidder} />
       ) : (
         <meshStandardMaterial 
           color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
