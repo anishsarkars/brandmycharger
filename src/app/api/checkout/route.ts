@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import DodoPayments from "dodopayments";
+import prisma from "@/lib/prisma";
 
 export async function POST(request: Request) {
   const dodopayments = new DodoPayments({
-    bearerToken: process.env.DODO_API_KEY || "", // Provide fallback to prevent SDK throw
+    bearerToken: process.env.DODO_API_KEY || "", 
     environment: process.env.DODO_ENVIRONMENT === "live_mode" ? "live_mode" : "test_mode",
   });
 
@@ -14,15 +15,34 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    // In a real implementation, we would:
-    // 1. Verify the spot exists and the bid is valid (higher than current bid).
-    // 2. Create a pending 'Bidder' and 'Bid' record in our database via Prisma.
-    // 3. Pass the new 'bidId' as metadata to DodoPayments.
-    
-    // For now, we mock the bidId creation
-    const tempBidId = "bid_" + Math.random().toString(36).substring(7);
+    const spot = await prisma.spot.findUnique({ where: { id: spotId } });
+    if (!spot) {
+      return NextResponse.json({ error: "Spot not found" }, { status: 404 });
+    }
 
-    // Create a payment link using the DodoPayments SDK
+    const minRequired = spot.currentBid === 0 ? spot.minimumBid : spot.currentBid + 1;
+    if (amount < minRequired) {
+      return NextResponse.json({ error: `Bid must be at least $${minRequired}` }, { status: 400 });
+    }
+
+    // Create a pending Bidder and Bid
+    const bidder = await prisma.bidder.create({
+      data: {
+        brandName: "Anonymous Bidder",
+        websiteUrl: "",
+        logoUrl: "",
+      }
+    });
+
+    const bid = await prisma.bid.create({
+      data: {
+        spotId: spotId,
+        bidderId: bidder.id,
+        amount: amount,
+        status: "pending"
+      }
+    });
+
     const payment = await dodopayments.payments.create({
       billing: {
         city: "San Francisco",
@@ -39,28 +59,24 @@ export async function POST(request: Request) {
         {
           product_id: "pdt_0Nlvreoxy8YXlYqbpZJOe",
           quantity: 1,
-          amount: Math.round(amount * 100), // Convert to cents if required by Dodo API, adjust based on SDK
+          amount: Math.round(amount * 100), 
         },
       ],
-      return_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/success?bid_id=${tempBidId}`,
+      return_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/success?bid_id=${bid.id}`,
       payment_link: true,
       metadata: {
-        bidId: tempBidId,
-        spotId,
+        bidId: bid.id,
+        spotId: spotId,
       },
     });
 
-    // DodoPayments payments.create should return a payment session/link
-    // Assuming the API returns a payment_link or url
     const checkoutUrl = (payment as any).payment_link || (payment as any).url || null;
 
     if (!checkoutUrl) {
-      // Fallback if SDK returns different structure
-      console.warn("Could not find checkout URL in response", payment);
       return NextResponse.json({ error: "Failed to generate checkout link", payment }, { status: 500 });
     }
 
-    return NextResponse.json({ url: checkoutUrl, bidId: tempBidId });
+    return NextResponse.json({ url: checkoutUrl, bidId: bid.id });
   } catch (error: any) {
     console.error("DodoPayments Checkout Error:", error);
     return NextResponse.json({ error: error.message || "Checkout failed" }, { status: 500 });

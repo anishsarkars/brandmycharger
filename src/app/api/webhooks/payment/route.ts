@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import DodoPayments from "dodopayments";
+import prisma from "@/lib/prisma";
 
 const dodo = new DodoPayments({
   bearerToken: process.env.DODO_API_KEY || "", 
@@ -34,10 +35,41 @@ export async function POST(request: Request) {
       const bidId = metadata.bidId;
       if (bidId) {
         console.log(`Payment succeeded for Bid: ${bidId}`);
-        // 1. Mark Payment as verified in DB
-        // 2. Mark Bid as verified in DB
-        // 3. Update Spot's currentBidder and currentBid
-        // 4. Trigger Realtime update to connected clients
+        
+        const bid = await prisma.bid.findUnique({
+          where: { id: bidId },
+        });
+
+        if (bid) {
+          // 1. Mark Bid as verified
+          await prisma.bid.update({
+            where: { id: bidId },
+            data: { status: "verified", verifiedAt: new Date() },
+          });
+
+          // 2. Insert Payment record
+          await prisma.payment.create({
+            data: {
+              providerPaymentId: paymentData.payment_id || paymentData.id,
+              bidId: bid.id,
+              amount: paymentData.total_amount ? paymentData.total_amount / 100 : bid.amount, // Dodo usually returns cents
+              status: "completed",
+              verifiedAt: new Date(),
+            }
+          });
+
+          // 3. Update Spot's currentBidder and currentBid
+          await prisma.spot.update({
+            where: { id: bid.spotId },
+            data: {
+              currentBid: bid.amount,
+              currentBidderId: bid.bidderId,
+              status: "claimed",
+            }
+          });
+        } else {
+          console.error("Bid record not found for metadata bidId:", bidId);
+        }
       }
     }
 

@@ -16,20 +16,7 @@ export default function Home() {
 
       <main className="flex flex-col items-center flex-1 px-6 max-w-5xl mx-auto w-full mt-2">
         {/* Stats */}
-        <div className="flex items-center gap-6 text-sm font-medium mb-8 bg-white/50 backdrop-blur-sm px-6 py-2 rounded-full shadow-sm border border-gray-100">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-green-500"></span>
-            <span className="text-green-600 font-bold">$320</span> made
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-green-300"></span>
-            <span className="text-green-600 font-bold">45</span> watching
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-            <span className="text-blue-600 font-bold">4,127</span> visitors in 1d
-          </div>
-        </div>
+        {/* TODO: Add real dynamic stats when backend supports it */ }
 
         {/* Hero Copy */}
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-2">

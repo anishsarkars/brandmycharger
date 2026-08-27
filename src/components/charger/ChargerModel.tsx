@@ -1,29 +1,61 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox, Decal, Html } from "@react-three/drei";
 import * as THREE from "three";
 
-const SPOTS = [
-  { id: 1, position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5, name: "Front Premium", currentBid: 0 },
-  { id: 2, position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2, name: "Front Bottom L", currentBid: 0 },
-  { id: 3, position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2, name: "Front Bottom R", currentBid: 0 },
-  { id: 4, position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3, name: "Right Side Top", currentBid: 0 },
-  { id: 5, position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3, name: "Right Side Bottom", currentBid: 0 },
-  { id: 6, position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3, name: "Left Side Top", currentBid: 0 },
-  { id: 7, position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3, name: "Left Side Bottom", currentBid: 0 },
-  { id: 8, position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3, name: "Top Center", currentBid: 0 },
-  { id: 9, position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3, name: "Back Above Plug", currentBid: 0 },
-  { id: 10, position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3, name: "Back Top", currentBid: 0 },
-] as const;
+// Keep positions and rotations static since they define the 3D model geometry
+const SPOT_GEOMETRY: Record<string, { position: number[], rotation: number[], scale: number }> = {
+  "spot_1": { position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5 },
+  "spot_2": { position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
+  "spot_3": { position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
+  "spot_4": { position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
+  "spot_5": { position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
+  "spot_6": { position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
+  "spot_7": { position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
+  "spot_8": { position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3 },
+  "spot_9": { position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
+  "spot_10": { position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
+};
+
+type SpotData = {
+  id: string;
+  spotNumber: number;
+  name: string;
+  description: string;
+  currentBid: number;
+  minimumBid: number;
+  bidder: string | null;
+  logo: string | null;
+  status: string;
+};
 
 export default function ChargerModel() {
   const group = useRef<THREE.Group>(null);
-  const [hoveredSpot, setHoveredSpot] = useState<number | null>(null);
-  const [activeSpot, setActiveSpot] = useState<number | null>(null);
+  const [hoveredSpot, setHoveredSpot] = useState<string | null>(null);
+  const [activeSpot, setActiveSpot] = useState<string | null>(null);
+  const [spots, setSpots] = useState<SpotData[]>([]);
 
-  const handleCheckout = (spotId: number, currentBid: number, spotName: string) => {
+  const fetchSpots = async () => {
+    try {
+      const res = await fetch('/api/spots');
+      if (res.ok) {
+        const data = await res.json();
+        setSpots(data);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  useEffect(() => {
+    fetchSpots();
+    const interval = setInterval(fetchSpots, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleCheckout = (spotId: string, currentBid: number, spotName: string) => {
     window.dispatchEvent(
       new CustomEvent("openBidModal", {
         detail: {
@@ -40,65 +72,84 @@ export default function ChargerModel() {
       <RoundedBox args={[0.8, 0.8, 0.8]} radius={0.05} smoothness={4} castShadow receiveShadow>
         <meshStandardMaterial color="#FFFFFF" roughness={0.4} metalness={0.1} />
         
-        {SPOTS.map((spot) => (
-          <Decal
-            key={spot.id}
-            position={spot.position as [number, number, number]}
-            rotation={spot.rotation as [number, number, number]}
-            scale={spot.scale}
-            onPointerOver={(e) => {
-              e.stopPropagation();
-              document.body.style.cursor = 'pointer';
-              setHoveredSpot(spot.id);
-            }}
-            onPointerOut={() => {
-              document.body.style.cursor = 'auto';
-              setHoveredSpot(null);
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveSpot(activeSpot === spot.id ? null : spot.id);
-            }}
-          >
-            <meshStandardMaterial 
-              color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
-              polygonOffset
-              polygonOffsetFactor={-1} 
-              transparent
-              opacity={0.8}
-            />
-          </Decal>
-        ))}
+        {spots.map((spot) => {
+          const geo = SPOT_GEOMETRY[spot.id];
+          if (!geo) return null;
 
-        {SPOTS.map((spot) => (
-          activeSpot === spot.id && (
+          return (
+            <Decal
+              key={spot.id}
+              position={geo.position as [number, number, number]}
+              rotation={geo.rotation as [number, number, number]}
+              scale={geo.scale}
+              onPointerOver={(e) => {
+                e.stopPropagation();
+                document.body.style.cursor = 'pointer';
+                setHoveredSpot(spot.id);
+              }}
+              onPointerOut={() => {
+                document.body.style.cursor = 'auto';
+                setHoveredSpot(null);
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveSpot(activeSpot === spot.id ? null : spot.id);
+              }}
+            >
+              <meshStandardMaterial 
+                color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
+                polygonOffset
+                polygonOffsetFactor={-1} 
+                transparent
+                opacity={0.8}
+              />
+            </Decal>
+          )
+        })}
+
+        {spots.map((spot) => {
+          const geo = SPOT_GEOMETRY[spot.id];
+          if (!geo) return null;
+
+          return activeSpot === spot.id && (
             <Html
               key={`tooltip-${spot.id}`}
-              position={spot.position as [number, number, number]}
+              position={geo.position as [number, number, number]}
               center
               zIndexRange={[100, 0]}
-              distanceFactor={2} // Keeps it somewhat scaled to the camera
+              distanceFactor={2}
             >
-              <div className="bg-white rounded-full shadow-lg border border-gray-200 flex items-center gap-3 px-4 py-2 pointer-events-auto transform -translate-y-12">
-                <div className="w-2 h-2 rounded-full bg-red-500 shrink-0"></div>
-                <span className="font-bold text-gray-900 truncate max-w-[120px] leading-tight">
-                  {spot.name}
-                </span>
-                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${spot.currentBid === 0 ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}`}>
-                  {spot.currentBid === 0 ? "Available" : `$${spot.currentBid}`}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 mt-1">
+              <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl border border-gray-200/50 p-4 pointer-events-auto transform -translate-y-16 w-[200px] transition-all hover:shadow-2xl">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="flex items-center gap-2">
+                    <div className={`w-2 h-2 rounded-full shrink-0 ${spot.bidder ? 'bg-red-500 animate-pulse' : 'bg-green-500'}`}></div>
+                    <span className="font-extrabold text-gray-900 text-[15px] truncate leading-tight tracking-tight">
+                      {spot.name}
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="flex items-center justify-between mb-4 mt-1">
+                  <span className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Status</span>
+                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${spot.currentBid === 0 ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}`}>
+                    {spot.currentBid === 0 ? "Available" : `$${spot.currentBid}`}
+                  </span>
+                </div>
+
                 <button 
                   onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
-                  className="bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow-sm ml-1 whitespace-nowrap"
+                  className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-md hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
                 >
-                  Claim
+                  {spot.currentBid === 0 ? (
+                    <>Claim for $10 ⚡️</>
+                  ) : (
+                    <>Outbid 🚀</>
+                  )}
                 </button>
               </div>
             </Html>
           )
-        ))}
+        })}
       </RoundedBox>
 
       {/* Prongs (Plug) */}

@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 
 interface BidModalEventDetail {
-  spotId: number;
+  spotId: string;
   currentBid: number;
   spotName: string;
 }
 
 export default function BidModal() {
   const [isOpen, setIsOpen] = useState(false);
-  const [spotId, setSpotId] = useState<number | null>(null);
+  const [spotId, setSpotId] = useState<string | null>(null);
   const [currentBid, setCurrentBid] = useState(0);
   const [spotName, setSpotName] = useState("");
   const [bidAmount, setBidAmount] = useState("");
@@ -54,7 +54,7 @@ export default function BidModal() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          spotId: spotId?.toString(),
+          spotId: spotId,
           amount: amount,
         }),
       });
