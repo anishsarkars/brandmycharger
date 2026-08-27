@@ -53,8 +53,8 @@ export async function POST(request: Request) {
     });
 
     // DodoPayments payments.create should return a payment session/link
-    // Assuming the API returns a checkout URL or payment ID
-    const checkoutUrl = (payment as any).checkoutUrl || (payment as any).url || null;
+    // Assuming the API returns a payment_link or url
+    const checkoutUrl = (payment as any).payment_link || (payment as any).url || null;
 
     if (!checkoutUrl) {
       // Fallback if SDK returns different structure
