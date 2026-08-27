@@ -56,7 +56,6 @@ function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHover
         color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#111827"}
         anchorX="center"
         anchorY="middle"
-        font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2"
         onPointerOver={(e) => {
           e.stopPropagation();
           document.body.style.cursor = 'pointer';
