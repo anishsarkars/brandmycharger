@@ -59,61 +59,62 @@ export default function ChargerModel() {
         <meshStandardMaterial color="#FFFFFF" roughness={0.4} metalness={0.1} />
         
         {SPOTS.map((spot) => (
-          <group key={spot.id}>
-            <Decal
-              position={spot.position as [number, number, number]}
-              rotation={spot.rotation as [number, number, number]}
-              scale={spot.scale}
-              onPointerOver={(e) => {
-                e.stopPropagation();
-                document.body.style.cursor = 'pointer';
-                setHoveredSpot(spot.id);
-              }}
-              onPointerOut={() => {
-                document.body.style.cursor = 'auto';
-                setHoveredSpot(null);
-              }}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveSpot(activeSpot === spot.id ? null : spot.id);
-              }}
-            >
-              <meshStandardMaterial 
-                color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
-                polygonOffset
-                polygonOffsetFactor={-1} 
-                transparent
-                opacity={0.8}
-              />
-            </Decal>
+          <Decal
+            key={spot.id}
+            position={spot.position as [number, number, number]}
+            rotation={spot.rotation as [number, number, number]}
+            scale={spot.scale}
+            onPointerOver={(e) => {
+              e.stopPropagation();
+              document.body.style.cursor = 'pointer';
+              setHoveredSpot(spot.id);
+            }}
+            onPointerOut={() => {
+              document.body.style.cursor = 'auto';
+              setHoveredSpot(null);
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveSpot(activeSpot === spot.id ? null : spot.id);
+            }}
+          >
+            <meshStandardMaterial 
+              color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
+              polygonOffset
+              polygonOffsetFactor={-1} 
+              transparent
+              opacity={0.8}
+            />
+          </Decal>
+        ))}
 
-            {/* Tooltip HTML Overlay */}
-            {activeSpot === spot.id && (
-              <Html
-                position={spot.position as [number, number, number]}
-                center
-                zIndexRange={[100, 0]}
-                distanceFactor={2} // Keeps it somewhat scaled to the camera
-              >
-                <div className="bg-white rounded-full shadow-lg border border-gray-200 flex items-center gap-3 px-4 py-2 pointer-events-auto transform -translate-y-12">
-                  <div className="w-2 h-2 rounded-full bg-red-500 shrink-0"></div>
-                  <span className="font-bold text-gray-800 uppercase tracking-wide text-xs whitespace-nowrap">
-                    {spot.name}
-                  </span>
-                  <span className="font-black text-black text-sm">
-                    ${spot.currentBid}
-                  </span>
-                  <button 
-                    disabled={isLoading}
-                    onClick={() => handleCheckout(spot.id, spot.currentBid + 10)}
-                    className="bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow-sm disabled:opacity-50 ml-1 whitespace-nowrap"
-                  >
-                    {isLoading ? "Loading..." : `Claim $${spot.currentBid + 10}`}
-                  </button>
-                </div>
-              </Html>
-            )}
-          </group>
+        {SPOTS.map((spot) => (
+          activeSpot === spot.id && (
+            <Html
+              key={`tooltip-${spot.id}`}
+              position={spot.position as [number, number, number]}
+              center
+              zIndexRange={[100, 0]}
+              distanceFactor={2} // Keeps it somewhat scaled to the camera
+            >
+              <div className="bg-white rounded-full shadow-lg border border-gray-200 flex items-center gap-3 px-4 py-2 pointer-events-auto transform -translate-y-12">
+                <div className="w-2 h-2 rounded-full bg-red-500 shrink-0"></div>
+                <span className="font-bold text-gray-800 uppercase tracking-wide text-xs whitespace-nowrap">
+                  {spot.name}
+                </span>
+                <span className="font-black text-black text-sm">
+                  ${spot.currentBid}
+                </span>
+                <button 
+                  disabled={isLoading}
+                  onClick={() => handleCheckout(spot.id, spot.currentBid + 10)}
+                  className="bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold py-1.5 px-4 rounded-full text-xs transition-colors shadow-sm disabled:opacity-50 ml-1 whitespace-nowrap"
+                >
+                  {isLoading ? "Loading..." : `Claim $${spot.currentBid + 10}`}
+                </button>
+              </div>
+            </Html>
+          )
         ))}
       </RoundedBox>
 
