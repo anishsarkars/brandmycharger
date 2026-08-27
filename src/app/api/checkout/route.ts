@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       }
     });
 
-    const payment = await dodopayments.payments.create({
+    const session = await dodopayments.checkoutSessions.create({
       billing: {
         city: "San Francisco",
         country: "US",
@@ -63,17 +63,16 @@ export async function POST(request: Request) {
         },
       ],
       return_url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/success?bid_id=${bid.id}`,
-      payment_link: true,
       metadata: {
         bidId: bid.id,
         spotId: spotId,
       },
     });
 
-    const checkoutUrl = (payment as any).payment_link || (payment as any).url || null;
+    const checkoutUrl = (session as any).checkout_url || (session as any).url || null;
 
     if (!checkoutUrl) {
-      return NextResponse.json({ error: "Failed to generate checkout link", payment }, { status: 500 });
+      return NextResponse.json({ error: "Failed to generate checkout link", session }, { status: 500 });
     }
 
     return NextResponse.json({ url: checkoutUrl, bidId: bid.id });
