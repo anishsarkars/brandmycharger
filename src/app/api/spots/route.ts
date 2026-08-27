@@ -49,9 +49,22 @@ export async function GET() {
         "Top alignment on the back face."
       ];
 
+      const campaign = await prisma.campaign.upsert({
+        where: { id: 'default_campaign' },
+        update: {},
+        create: {
+          id: 'default_campaign',
+          name: 'Launch Charger Campaign',
+          startsAt: new Date(),
+          endsAt: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+        },
+      });
+
       for (let i = 1; i <= 10; i++) {
         await prisma.spot.create({
           data: {
+            id: `spot_${i}`,
+            campaignId: campaign.id,
             spotNumber: i,
             name: names[i - 1],
             description: descriptions[i - 1],

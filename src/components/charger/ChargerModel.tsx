@@ -34,7 +34,7 @@ type SpotData = {
 // Component to handle individual decal textures safely
 function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHoveredSpot }: any) {
   // Only try to load texture if logo exists
-  const texture = spot.logo ? useLoader(THREE.TextureLoader, spot.logo) : null;
+  const texture = spot.logo ? useLoader(THREE.TextureLoader, spot.logo) as THREE.Texture : null;
 
   return (
     <Decal
