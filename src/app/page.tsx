@@ -25,7 +25,7 @@ export default function Home() {
 
         {/* Hero Copy */}
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-2 mt-4">
-          Put your logo on <span className="text-blue-600">the charger</span>.
+          Your brand, on <span className="text-blue-600">my Charger</span>.
         </h1>
         <p className="text-gray-500 font-medium text-center bg-white/50 backdrop-blur-sm px-4 py-1 rounded-full mb-10">
           <span className="font-bold text-black">10</span> limited spots · live auction, highest bidder gets the spot
