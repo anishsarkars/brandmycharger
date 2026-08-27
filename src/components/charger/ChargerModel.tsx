@@ -6,17 +6,17 @@ import { RoundedBox, Decal, Html } from "@react-three/drei";
 import * as THREE from "three";
 
 // Keep positions and rotations static since they define the 3D model geometry
-const SPOT_GEOMETRY: Record<string, { position: number[], rotation: number[], scale: number }> = {
-  "spot_1": { position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5 },
-  "spot_2": { position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
-  "spot_3": { position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
-  "spot_4": { position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
-  "spot_5": { position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
-  "spot_6": { position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
-  "spot_7": { position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
-  "spot_8": { position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3 },
-  "spot_9": { position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
-  "spot_10": { position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
+const SPOT_GEOMETRY: Record<number, { position: number[], rotation: number[], scale: number }> = {
+  1: { position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5 },
+  2: { position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
+  3: { position: [0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
+  4: { position: [0.41, 0.1, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
+  5: { position: [0.41, -0.2, 0], rotation: [0, Math.PI / 2, 0], scale: 0.3 },
+  6: { position: [-0.41, 0.1, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
+  7: { position: [-0.41, -0.2, 0], rotation: [0, -Math.PI / 2, 0], scale: 0.3 },
+  8: { position: [0, 0.41, 0], rotation: [-Math.PI / 2, 0, 0], scale: 0.3 },
+  9: { position: [0, -0.1, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
+  10: { position: [0, 0.2, -0.41], rotation: [0, Math.PI, 0], scale: 0.3 },
 };
 
 type SpotData = {
@@ -27,7 +27,7 @@ type SpotData = {
   currentBid: number;
   minimumBid: number;
   bidder: string | null;
-  logo: string | null;
+  logoUrl: string | null;
   status: string;
 };
 
@@ -55,6 +55,12 @@ export default function ChargerModel() {
     return () => clearInterval(interval);
   }, []);
 
+  useFrame((state, delta) => {
+    if (group.current && !activeSpot && !hoveredSpot) {
+      group.current.rotation.y += delta * 0.15;
+    }
+  });
+
   const handleCheckout = (spotId: string, currentBid: number, spotName: string) => {
     window.dispatchEvent(
       new CustomEvent("openBidModal", {
@@ -73,7 +79,7 @@ export default function ChargerModel() {
         <meshStandardMaterial color="#FFFFFF" roughness={0.4} metalness={0.1} />
         
         {spots.map((spot) => {
-          const geo = SPOT_GEOMETRY[spot.id];
+          const geo = SPOT_GEOMETRY[spot.spotNumber];
           if (!geo) return null;
 
           return (
@@ -108,7 +114,7 @@ export default function ChargerModel() {
         })}
 
         {spots.map((spot) => {
-          const geo = SPOT_GEOMETRY[spot.id];
+          const geo = SPOT_GEOMETRY[spot.spotNumber];
           if (!geo) return null;
 
           return activeSpot === spot.id && (

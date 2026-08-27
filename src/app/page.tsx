@@ -10,9 +10,6 @@ export default function Home() {
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 max-w-5xl mx-auto w-full">
         <div className="font-bold text-xl tracking-tight">BrandMyCharger <span className="text-blue-600">🔌</span></div>
-        <button suppressHydrationWarning className="bg-[#0F172A] text-white px-5 py-2 rounded-full font-medium hover:bg-black transition-colors">
-          Claim a spot
-        </button>
       </header>
 
       <main className="flex flex-col items-center flex-1 px-6 max-w-5xl mx-auto w-full mt-2">
