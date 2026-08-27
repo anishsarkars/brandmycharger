@@ -8,12 +8,12 @@ export default function Home() {
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 max-w-5xl mx-auto w-full">
         <div className="font-bold text-xl tracking-tight">BrandMyCharger <span className="text-blue-600">🔌</span></div>
-        <button className="bg-[#0F172A] text-white px-5 py-2 rounded-full font-medium hover:bg-black transition-colors">
+        <button suppressHydrationWarning className="bg-[#0F172A] text-white px-5 py-2 rounded-full font-medium hover:bg-black transition-colors">
           Claim a spot
         </button>
       </header>
 
-      <main className="flex flex-col items-center flex-1 px-6 max-w-5xl mx-auto w-full mt-10">
+      <main className="flex flex-col items-center flex-1 px-6 max-w-5xl mx-auto w-full mt-2">
         {/* Stats */}
         <div className="flex items-center gap-6 text-sm font-medium mb-8 bg-white/50 backdrop-blur-sm px-6 py-2 rounded-full shadow-sm border border-gray-100">
           <div className="flex items-center gap-2">

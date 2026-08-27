@@ -54,7 +54,7 @@ export default function ChargerModel() {
   };
 
   return (
-    <group ref={group}>
+    <group ref={group} dispose={null} scale={2} position={[0, 0.4, 0]}>
       <RoundedBox args={[0.8, 0.8, 0.8]} radius={0.05} smoothness={4} castShadow receiveShadow>
         <meshStandardMaterial color="#FFFFFF" roughness={0.4} metalness={0.1} />
         
