@@ -27,8 +27,8 @@ export async function POST(request: Request) {
 
     console.log("Received webhook event:", event.type || (event as any).event);
 
-    if (event.type === "payment.succeeded" || event.event === "payment.succeeded") {
-      const paymentData = event.data;
+    if (event.type === "payment.succeeded" || (event as any).event === "payment.succeeded") {
+      const paymentData = event.data as any;
       const metadata = paymentData.metadata || {};
       
       const bidId = metadata.bidId;
