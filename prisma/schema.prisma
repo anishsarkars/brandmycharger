@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  startsAt    DateTime
+  endsAt      DateTime
+  status      String   @default("active") // active, paused, closed
+  createdAt   DateTime @default(now())
+
+  spots       Spot[]
+}
+
+model Spot {
+  id              String   @id @default(cuid())
+  campaignId      String
+  campaign        Campaign @relation(fields: [campaignId], references: [id])
+  spotNumber      Int
+  name            String
+  description     String?
+  currentBid      Float    @default(0)
+  minimumBid      Float    @default(5)
+  status          String   @default("available") // available, claimed
+  currentBidderId String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  bids            Bid[]
+}
+
+model Bidder {
+  id               String   @id @default(cuid())
+  brandName        String
+  websiteUrl       String
+  logoUrl          String
+  socialUrl        String?
+  contactReference String?
+  createdAt        DateTime @default(now())
+
+  bids             Bid[]
+}
+
+model Bid {
+  id        String   @id @default(cuid())
+  spotId    String
+  spot      Spot     @relation(fields: [spotId], references: [id])
+  bidderId  String
+  bidder    Bidder   @relation(fields: [bidderId], references: [id])
+  amount    Float
+  paymentId String?
+  status    String   @default("pending") // pending, verified, outbid
+  createdAt DateTime @default(now())
+  verifiedAt DateTime?
+
+  payments  Payment[]
+}
+
+model Payment {
+  id                String   @id @default(cuid())
+  providerPaymentId String   @unique
+  bidId             String
+  bid               Bid      @relation(fields: [bidId], references: [id])
+  amount            Float
+  currency          String   @default("USD")
+  status            String   @default("pending") // pending, completed, failed, refunded
+  createdAt         DateTime @default(now())
+  verifiedAt        DateTime?
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  spotId    String
+  reason    String
+  status    String   @default("pending") // pending, reviewed
+  createdAt DateTime @default(now())
+}
