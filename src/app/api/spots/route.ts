@@ -107,6 +107,6 @@ export async function GET() {
     return NextResponse.json(formattedSpots);
   } catch (error: any) {
     console.error("Failed to fetch spots:", error);
-    return NextResponse.json({ error: "Failed to fetch spots" }, { status: 500 });
+    return NextResponse.json({ error: error?.message || String(error), stack: error?.stack }, { status: 500 });
   }
 }
