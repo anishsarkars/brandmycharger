@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { useFrame } from "@react-three/fiber";
-import { RoundedBox, Decal, Html } from "@react-three/drei";
+import { useFrame, useLoader } from "@react-three/fiber";
+import { RoundedBox, Decal, Html, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
-// Keep positions and rotations static since they define the 3D model geometry
 const SPOT_GEOMETRY: Record<number, { position: number[], rotation: number[], scale: number }> = {
   1: { position: [0, 0, 0.41], rotation: [0, 0, 0], scale: 0.5 },
   2: { position: [-0.2, -0.2, 0.41], rotation: [0, 0, 0], scale: 0.2 },
@@ -27,9 +26,51 @@ type SpotData = {
   currentBid: number;
   minimumBid: number;
   bidder: string | null;
-  logoUrl: string | null;
+  logo: string | null;
+  websiteUrl: string | null;
   status: string;
 };
+
+// Component to handle individual decal textures safely
+function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHoveredSpot }: any) {
+  // Only try to load texture if logo exists
+  const texture = spot.logo ? useLoader(THREE.TextureLoader, spot.logo) : null;
+
+  return (
+    <Decal
+      position={geo.position as [number, number, number]}
+      rotation={geo.rotation as [number, number, number]}
+      scale={geo.scale}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        document.body.style.cursor = 'pointer';
+        setHoveredSpot(spot.id);
+      }}
+      onPointerOut={() => {
+        document.body.style.cursor = 'auto';
+        setHoveredSpot(null);
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (spot.websiteUrl && spot.logo) {
+          // If it has a logo and link, open the link!
+          window.open(spot.websiteUrl, "_blank");
+        }
+        setActiveSpot(activeSpot === spot.id ? null : spot.id);
+      }}
+    >
+      <meshStandardMaterial 
+        map={texture}
+        color={texture ? "#ffffff" : (hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF")}
+        polygonOffset
+        polygonOffsetFactor={-1} 
+        transparent
+        opacity={texture ? 1 : 0.8}
+        roughness={0.2}
+      />
+    </Decal>
+  );
+}
 
 export default function ChargerModel() {
   const group = useRef<THREE.Group>(null);
@@ -83,34 +124,16 @@ export default function ChargerModel() {
           if (!geo) return null;
 
           return (
-            <Decal
-              key={spot.id}
-              position={geo.position as [number, number, number]}
-              rotation={geo.rotation as [number, number, number]}
-              scale={geo.scale}
-              onPointerOver={(e) => {
-                e.stopPropagation();
-                document.body.style.cursor = 'pointer';
-                setHoveredSpot(spot.id);
-              }}
-              onPointerOut={() => {
-                document.body.style.cursor = 'auto';
-                setHoveredSpot(null);
-              }}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveSpot(activeSpot === spot.id ? null : spot.id);
-              }}
-            >
-              <meshStandardMaterial 
-                color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
-                polygonOffset
-                polygonOffsetFactor={-1} 
-                transparent
-                opacity={0.8}
-              />
-            </Decal>
-          )
+            <SpotDecal 
+              key={spot.id} 
+              spot={spot} 
+              geo={geo} 
+              hoveredSpot={hoveredSpot} 
+              activeSpot={activeSpot} 
+              setActiveSpot={setActiveSpot} 
+              setHoveredSpot={setHoveredSpot} 
+            />
+          );
         })}
 
         {spots.map((spot) => {
