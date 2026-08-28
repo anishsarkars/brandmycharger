@@ -25,7 +25,7 @@ export default function Home() {
 
         {/* Hero Copy */}
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-4 mt-6">
-          Your brand, on my Charger.
+          Your brand, on <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">my Charger.</span>
         </h1>
         <p className="text-gray-500 font-medium text-center max-w-lg mb-12 text-sm md:text-base leading-relaxed">
           10 limited spots. Live auction. The highest bidder secures the space.

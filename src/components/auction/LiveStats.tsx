@@ -45,14 +45,14 @@ export default function LiveStats() {
   return (
     <div className="flex items-center text-xs md:text-sm font-semibold mb-6 text-gray-500 uppercase tracking-widest border border-gray-100 rounded-full px-4 py-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.03)] bg-white">
       <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-black animate-pulse"></span>
-        <span className="text-black font-bold">{fakeActive}</span> Active
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span className="text-gray-900 font-bold">{fakeActive}</span> Active
       </div>
       
       <div className="w-px h-3 bg-gray-200 mx-4"></div>
       
       <div className="flex items-center gap-1.5">
-        <span className="text-black font-bold">${stats.total}+</span> Vol
+        <span className="text-emerald-600 font-bold">${stats.total}+</span> Vol
       </div>
     </div>
   );
