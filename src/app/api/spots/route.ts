@@ -9,6 +9,7 @@ export async function GET() {
     let spots = await prisma.spot.findMany({
       include: {
         bids: {
+          where: { status: "verified" },
           include: {
             bidder: true
           },
@@ -79,6 +80,7 @@ export async function GET() {
       spots = await prisma.spot.findMany({
         include: {
           bids: {
+            where: { status: "verified" },
             include: { bidder: true },
             orderBy: { amount: 'desc' },
             take: 1
