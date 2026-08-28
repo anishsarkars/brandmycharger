@@ -66,6 +66,26 @@ export default function Home() {
           </svg>
         </div>
       </a>
+
+      {/* Services Badge */}
+      <a 
+        href="https://cal.com/anishsarkar" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 bg-black text-white shadow-lg border border-gray-800 text-[13px] px-4 py-2.5 rounded-full z-50 hover:scale-105 transition-transform hover:shadow-xl flex items-center gap-2 group hidden sm:flex"
+      >
+        <span className="font-medium">Need a website like this? <span className="text-emerald-400 font-bold ml-1">Get it in 24hrs (Book a call)</span></span>
+      </a>
+
+      {/* Mobile Services Badge (Shorter text for small screens) */}
+      <a 
+        href="https://cal.com/anishsarkar" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-4 bg-black text-white shadow-lg border border-gray-800 text-[11px] px-3 py-2 rounded-full z-50 hover:scale-105 transition-transform hover:shadow-xl flex items-center gap-1.5 group sm:hidden"
+      >
+        <span className="font-medium">Need a site? <span className="text-emerald-400 font-bold ml-0.5">Book a call</span></span>
+      </a>
     </div>
   );
 }
