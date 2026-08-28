@@ -32,7 +32,7 @@ export default function Home() {
         </p>
 
         {/* 3D Model Area */}
-        <div className="w-[375px] h-[375px] md:w-[500px] md:h-[500px] mx-auto mb-8 relative cursor-grab active:cursor-grabbing">
+        <div className="w-full max-w-[600px] h-[400px] md:h-[500px] mx-auto mb-8 relative cursor-grab active:cursor-grabbing">
           <ChargerScene />
         </div>
         
