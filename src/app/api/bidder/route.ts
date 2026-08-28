@@ -3,7 +3,7 @@ import prisma from "@/lib/prisma";
 
 export async function PATCH(request: Request) {
   try {
-    const { bidId, brandName, websiteUrl } = await request.json();
+    const { bidId, brandName, websiteUrl, logoUrl } = await request.json();
 
     if (!bidId || !brandName || !websiteUrl) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -18,25 +18,13 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Bid not found" }, { status: 404 });
     }
 
-    // Extract domain from URL
-    let domain = "";
-    try {
-      const url = new URL(websiteUrl);
-      domain = url.hostname;
-    } catch (e) {
-      domain = websiteUrl.replace(/^https?:\/\//, '').split('/')[0];
-    }
-    
-    // Automatically fetch logo URL via Google Favicon API
-    const autoLogoUrl = domain ? `https://s2.googleusercontent.com/s2/favicons?domain=${domain}&sz=256` : "";
-
     // Update the bidder information
     const updatedBidder = await prisma.bidder.update({
       where: { id: bid.bidderId },
       data: {
         brandName,
         websiteUrl,
-        logoUrl: autoLogoUrl,
+        logoUrl: logoUrl || "",
       }
     });
 

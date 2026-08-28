@@ -11,9 +11,31 @@ function SuccessForm() {
 
   const [brandName, setBrandName] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
+  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      if (file.size > 2 * 1024 * 1024) {
+        setError("Logo image must be less than 2MB.");
+        return;
+      }
+      setLogoFile(file);
+      setError("");
+    }
+  };
+
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = error => reject(error);
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +44,7 @@ function SuccessForm() {
       return;
     }
     if (!websiteUrl) {
-      setError("Website URL is required to fetch your logo.");
+      setError("Website URL is required.");
       return;
     }
 
@@ -30,6 +52,17 @@ function SuccessForm() {
     setError("");
 
     try {
+      let logoBase64 = "";
+      if (logoFile) {
+        try {
+          logoBase64 = await fileToBase64(logoFile);
+        } catch (e) {
+          setError("Failed to process logo image.");
+          setLoading(false);
+          return;
+        }
+      }
+
       const res = await fetch("/api/bidder", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -37,6 +70,7 @@ function SuccessForm() {
           bidId,
           brandName,
           websiteUrl,
+          logoUrl: logoBase64,
         }),
       });
 
@@ -110,7 +144,17 @@ function SuccessForm() {
             placeholder="https://acme.com"
             required
           />
-          <p className="text-xs text-gray-400 font-medium mt-2">We will automatically fetch your brand logo from this website.</p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-bold text-gray-700 mb-2">Upload Logo (Optional)</label>
+          <input 
+            type="file" 
+            accept="image/*"
+            onChange={handleFileChange}
+            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-gray-200 file:text-black hover:file:bg-gray-300 transition-all"
+          />
+          <p className="text-xs text-gray-400 font-medium mt-2">Upload a square image for best results (Max 2MB).</p>
         </div>
 
         {error && <p className="text-red-500 text-sm font-bold text-center mt-4">{error}</p>}
