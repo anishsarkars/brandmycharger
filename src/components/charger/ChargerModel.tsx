@@ -30,7 +30,7 @@ type SpotData = {
   status: string;
 };
 
-function useTextTexture(text: string | null) {
+function useTextTexture(text: string | null, isAvailable: boolean = false) {
   const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
 
   useEffect(() => {
@@ -44,10 +44,17 @@ function useTextTexture(text: string | null) {
     canvas.height = 512;
     const ctx = canvas.getContext("2d");
     if (ctx) {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.fillStyle = "#000000";
-      ctx.font = "bold 70px sans-serif";
+      if (isAvailable) {
+        ctx.fillStyle = "#E5E7EB"; // Tailwind gray-200
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = "#9CA3AF"; // Tailwind gray-400
+        ctx.font = "bold 80px sans-serif";
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = "#000000";
+        ctx.font = "bold 70px sans-serif";
+      }
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(text, 256, 256);
@@ -59,7 +66,7 @@ function useTextTexture(text: string | null) {
     return () => {
       tex.dispose();
     };
-  }, [text]);
+  }, [text, isAvailable]);
 
   return texture;
 }
@@ -134,8 +141,11 @@ function SpotMaterial({ spot, hoveredSpot, activeSpot }: any) {
   const { texture: logoTexture, error: logoError } = useSafeTexture(spot.logo);
   
   // If no logo provided, OR if the logo failed to load (404), generate text texture
-  const shouldUseText = (!spot.logo || logoError) && spot.bidder;
-  const textTexture = useTextTexture(shouldUseText ? spot.bidder : null);
+  const isAvailable = !spot.bidder;
+  const textToRender = isAvailable ? "AVAILABLE" : spot.bidder;
+  const shouldUseText = (!spot.logo || logoError) || isAvailable;
+  
+  const textTexture = useTextTexture(shouldUseText ? textToRender : null, isAvailable);
 
   const textureToUse = logoTexture || textTexture;
 
