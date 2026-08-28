@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Environment, ContactShadows, PerspectiveCamera } from "@react-three/drei";
+import { OrbitControls, Environment, ContactShadows, PerspectiveCamera, Preload } from "@react-three/drei";
 import { Suspense } from "react";
 import ChargerModel from "./ChargerModel";
 
@@ -41,6 +41,7 @@ export default function ChargerScene() {
         minDistance={1.5}
         maxDistance={5}
       />
+      <Preload all />
     </Canvas>
   );
 }

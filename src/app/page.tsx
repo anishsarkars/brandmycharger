@@ -37,8 +37,9 @@ export default function Home() {
           
           {/* Left Ad Slots */}
           <div className="flex flex-col gap-4">
-            <AdSlot slotNumber={6} />
-            <AdSlot slotNumber={7} />
+            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center">Sponsored Ads</div>
+            <AdSlot slotNumber={1} />
+            <AdSlot slotNumber={2} />
           </div>
 
           <div className="w-full max-w-[600px] h-[400px] md:h-[500px] relative cursor-grab active:cursor-grabbing shrink-0">
@@ -47,8 +48,9 @@ export default function Home() {
 
           {/* Right Ad Slots */}
           <div className="flex flex-col gap-4">
-            <AdSlot slotNumber={8} />
-            <AdSlot slotNumber={9} />
+            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center">Sponsored Ads</div>
+            <AdSlot slotNumber={3} />
+            <AdSlot slotNumber={4} />
           </div>
 
         </div>
