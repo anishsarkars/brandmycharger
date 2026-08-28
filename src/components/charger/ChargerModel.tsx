@@ -30,26 +30,14 @@ type SpotData = {
   status: string;
 };
 
-function TextureMaterial({ logo }: { logo: string }) {
-  const texture = useLoader(THREE.TextureLoader, logo) as THREE.Texture;
-  return (
-    <meshStandardMaterial 
-      map={texture}
-      color="#ffffff"
-      polygonOffset
-      polygonOffsetFactor={-1} 
-      transparent
-      opacity={1}
-      roughness={0.2}
-    />
-  );
-}
-
-function TextTextureMaterial({ text }: { text: string }) {
+function useTextTexture(text: string | null) {
   const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
 
   useEffect(() => {
-    if (typeof document === "undefined") return;
+    if (!text || typeof document === "undefined") {
+      setTexture(null);
+      return;
+    }
     
     const canvas = document.createElement("canvas");
     canvas.width = 512;
@@ -73,34 +61,18 @@ function TextTextureMaterial({ text }: { text: string }) {
     };
   }, [text]);
 
-  if (!texture) {
-    return (
-      <meshStandardMaterial 
-        color="#ffffff"
-        polygonOffset
-        polygonOffsetFactor={-1} 
-        transparent
-        opacity={1}
-        roughness={0.2}
-      />
-    );
-  }
-
-  return (
-    <meshStandardMaterial 
-      map={texture}
-      color="#ffffff"
-      polygonOffset
-      polygonOffsetFactor={-1} 
-      transparent
-      opacity={1}
-      roughness={0.2}
-    />
-  );
+  return texture;
 }
 
 // Component to handle individual decal textures safely
 function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHoveredSpot }: any) {
+  // Try to load logo if it exists, otherwise it's null
+  // We have to use useLoader conditionally cautiously, but R3F useLoader handles null poorly if changing dynamically.
+  // We can just use a separate component for logo vs no-logo, but since we know spot data doesn't change for this instance:
+  
+  // Actually, to prevent useLoader hook rules violations, we can just use TextureLoader manually in useEffect, 
+  // but since spots are fetched, it's easier to create a safe material component.
+  
   return (
     <Decal
       position={geo.position as [number, number, number]}
@@ -123,21 +95,61 @@ function SpotDecal({ spot, geo, hoveredSpot, activeSpot, setActiveSpot, setHover
         setActiveSpot(activeSpot === spot.id ? null : spot.id);
       }}
     >
-      {spot.logo ? (
-        <TextureMaterial logo={spot.logo} />
-      ) : spot.bidder ? (
-        <TextTextureMaterial text={spot.bidder} />
-      ) : (
-        <meshStandardMaterial 
-          color={hoveredSpot === spot.id || activeSpot === spot.id ? "#2563EB" : "#9CA3AF"}
-          polygonOffset
-          polygonOffsetFactor={-1} 
-          transparent
-          opacity={0.7}
-          roughness={0.2}
-        />
-      )}
+      <SpotMaterial spot={spot} hoveredSpot={hoveredSpot} activeSpot={activeSpot} />
     </Decal>
+  );
+}
+
+function useSafeTexture(url: string | null) {
+  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (!url) {
+      setTexture(null);
+      setError(false);
+      return;
+    }
+    
+    setError(false);
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      url,
+      (loadedTexture) => {
+        setTexture(loadedTexture);
+      },
+      undefined,
+      (err) => {
+        console.error("Failed to load texture:", url, err);
+        setError(true);
+      }
+    );
+  }, [url]);
+
+  return { texture, error };
+}
+
+function SpotMaterial({ spot, hoveredSpot, activeSpot }: any) {
+  // Use safe texture loader that won't throw Suspense errors on 404
+  const { texture: logoTexture, error: logoError } = useSafeTexture(spot.logo);
+  
+  // If no logo provided, OR if the logo failed to load (404), generate text texture
+  const shouldUseText = (!spot.logo || logoError) && spot.bidder;
+  const textTexture = useTextTexture(shouldUseText ? spot.bidder : null);
+
+  const textureToUse = logoTexture || textTexture;
+
+  return (
+    <meshStandardMaterial 
+      attach="material"
+      map={textureToUse || undefined}
+      color={!textureToUse && (hoveredSpot === spot.id || activeSpot === spot.id) ? "#2563EB" : textureToUse ? "#ffffff" : "#9CA3AF"}
+      polygonOffset
+      polygonOffsetFactor={-1} 
+      transparent
+      opacity={textureToUse ? 1 : 0.7}
+      roughness={0.2}
+    />
   );
 }
 
