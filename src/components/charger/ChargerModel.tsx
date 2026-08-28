@@ -255,7 +255,7 @@ export default function ChargerModel() {
                   className="w-full bg-black hover:bg-gray-900 text-white font-semibold py-2 px-4 rounded text-xs transition-colors flex items-center justify-center gap-2 tracking-wide"
                 >
                   {spot.currentBid === 0 ? (
-                    <>Claim for $10</>
+                    <>Claim for $5</>
                   ) : (
                     <>Outbid</>
                   )}

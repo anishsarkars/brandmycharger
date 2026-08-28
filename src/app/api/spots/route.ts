@@ -69,7 +69,7 @@ export async function GET() {
             spotNumber: i,
             name: names[i - 1],
             description: descriptions[i - 1],
-            minimumBid: 10,
+            minimumBid: 5,
             currentBid: 0,
             status: "available",
           }

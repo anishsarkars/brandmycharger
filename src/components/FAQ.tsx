@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     question: "How do I get my logo on the charger?",
-    answer: "Click on any available or occupied spot on the charger or in the list below it. If it's available, the minimum bid is $10. If it's occupied, you must bid at least $1 more than the current bid. After payment, you'll be redirected to upload your logo and website link."
+    answer: "Click on any available or occupied spot on the charger or in the list below it. If it's available, the minimum bid is $5. If it's occupied, you must bid at least $1 more than the current bid. After payment, you'll be redirected to upload your logo and website link."
   },
   {
     question: "What happens if someone outbids me?",

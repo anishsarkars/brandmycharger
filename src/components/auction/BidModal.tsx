@@ -23,7 +23,7 @@ export default function BidModal() {
       setSpotId(customEvent.detail.spotId);
       setCurrentBid(customEvent.detail.currentBid);
       setSpotName(customEvent.detail.spotName);
-      const minBidForSpot = customEvent.detail.currentBid === 0 ? 10 : customEvent.detail.currentBid + 1;
+      const minBidForSpot = customEvent.detail.currentBid === 0 ? 5 : customEvent.detail.currentBid + 1;
       setBidAmount(minBidForSpot.toString());
       setIsOpen(true);
       setError("");
@@ -38,7 +38,7 @@ export default function BidModal() {
     setSpotId(null);
   };
 
-  const minBid = currentBid === 0 ? 10 : currentBid + 1;
+  const minBid = currentBid === 0 ? 5 : currentBid + 1;
 
   const handleCheckout = async () => {
     const amount = parseFloat(bidAmount);
@@ -80,7 +80,7 @@ export default function BidModal() {
         <h3 className="text-xl font-bold tracking-tight mb-2">Bid on {spotName}</h3>
         {currentBid === 0 ? (
           <p className="text-gray-500 text-sm mb-6 leading-relaxed">
-            This asset is currently <span className="font-semibold text-gray-900">unclaimed</span>. Starting bid is $10.
+            This asset is currently <span className="font-semibold text-gray-900">unclaimed</span>. Starting bid is $5.
           </p>
         ) : (
           <p className="text-gray-500 text-sm mb-6 leading-relaxed">
