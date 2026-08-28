@@ -3,6 +3,7 @@ import SpotList from "@/components/auction/SpotList";
 import BidModal from "@/components/auction/BidModal";
 import LiveStats from "@/components/auction/LiveStats";
 import FAQ from "@/components/FAQ";
+import AdSlot from "@/components/AdSlot";
 
 export default function Home() {
   return (
@@ -31,9 +32,25 @@ export default function Home() {
           10 limited spots. Live auction. The highest bidder secures the space.
         </p>
 
-        {/* 3D Model Area */}
-        <div className="w-full max-w-[600px] h-[400px] md:h-[500px] mx-auto mb-16 relative cursor-grab active:cursor-grabbing">
-          <ChargerScene />
+        {/* 3D Model Area with Ad Slots */}
+        <div className="w-full max-w-7xl mx-auto mb-16 flex flex-col lg:flex-row items-center justify-center gap-4 md:gap-8 lg:gap-16">
+          
+          {/* Left Ad Slots */}
+          <div className="flex flex-col gap-4">
+            <AdSlot slotNumber={6} />
+            <AdSlot slotNumber={7} />
+          </div>
+
+          <div className="w-full max-w-[600px] h-[400px] md:h-[500px] relative cursor-grab active:cursor-grabbing shrink-0">
+            <ChargerScene />
+          </div>
+
+          {/* Right Ad Slots */}
+          <div className="flex flex-col gap-4">
+            <AdSlot slotNumber={8} />
+            <AdSlot slotNumber={9} />
+          </div>
+
         </div>
         
         <div id="spots" className="w-full scroll-mt-12">
