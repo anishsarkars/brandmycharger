@@ -20,20 +20,20 @@ export default function Home() {
         </a>
       </header>
 
-      <main className="flex flex-col items-center flex-1 px-6 md:px-8 max-w-5xl mx-auto w-full mt-12">
+      <main className="flex flex-col items-center flex-1 px-6 md:px-8 max-w-5xl mx-auto w-full mt-4">
         {/* Stats */}
         <LiveStats />
 
         {/* Hero Copy */}
-        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-4 mt-6">
+        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-2 mt-4">
           Your brand, on <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">my Charger.</span>
         </h1>
-        <p className="text-gray-500 font-medium text-center max-w-lg mb-12 text-sm md:text-base leading-relaxed">
+        <p className="text-gray-500 font-medium text-center max-w-lg mb-6 text-sm md:text-base leading-relaxed">
           10 limited spots. Live auction. The highest bidder secures the space.
         </p>
 
         {/* 3D Model Area with Ad Slots */}
-        <div className="w-full max-w-7xl mx-auto mb-16 flex flex-col lg:flex-row items-center justify-center gap-4 md:gap-8 lg:gap-16">
+        <div className="w-full max-w-7xl mx-auto mb-8 flex flex-col lg:flex-row items-center justify-center gap-4 md:gap-8 lg:gap-16">
           
           {/* Left Ad Slots */}
           <div className="flex flex-col gap-4">
