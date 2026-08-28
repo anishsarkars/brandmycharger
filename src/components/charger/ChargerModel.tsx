@@ -46,7 +46,11 @@ function TextureMaterial({ logo }: { logo: string }) {
 }
 
 function TextTextureMaterial({ text }: { text: string }) {
-  const texture = useMemo(() => {
+  const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    
     const canvas = document.createElement("canvas");
     canvas.width = 512;
     canvas.height = 512;
@@ -60,8 +64,27 @@ function TextTextureMaterial({ text }: { text: string }) {
       ctx.textBaseline = "middle";
       ctx.fillText(text, 256, 256);
     }
-    return new THREE.CanvasTexture(canvas);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.needsUpdate = true;
+    setTexture(tex);
+
+    return () => {
+      tex.dispose();
+    };
   }, [text]);
+
+  if (!texture) {
+    return (
+      <meshStandardMaterial 
+        color="#ffffff"
+        polygonOffset
+        polygonOffsetFactor={-1} 
+        transparent
+        opacity={1}
+        roughness={0.2}
+      />
+    );
+  }
 
   return (
     <meshStandardMaterial 
