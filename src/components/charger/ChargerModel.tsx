@@ -233,31 +233,31 @@ export default function ChargerModel() {
               zIndexRange={[100, 0]}
               distanceFactor={2}
             >
-              <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl border border-gray-200/50 p-4 pointer-events-auto transform -translate-y-16 w-[200px] transition-all hover:shadow-2xl">
-                <div className="flex justify-between items-start mb-2">
+              <div className="bg-white/95 backdrop-blur-md rounded shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-200/60 p-4 pointer-events-auto transform -translate-y-16 w-[200px] transition-opacity">
+                <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center gap-2">
-                    <div className={`w-2 h-2 rounded-full shrink-0 ${spot.bidder ? 'bg-red-500 animate-pulse' : 'bg-green-500'}`}></div>
-                    <span className="font-extrabold text-gray-900 text-[15px] truncate leading-tight tracking-tight">
+                    <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${spot.bidder ? 'bg-red-500 animate-pulse' : 'bg-black'}`}></div>
+                    <span className="font-semibold text-gray-900 text-sm truncate leading-tight tracking-tight">
                       {spot.name}
                     </span>
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-between mb-4 mt-1">
-                  <span className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Status</span>
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${spot.currentBid === 0 ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}`}>
+                <div className="flex items-center justify-between mb-4 mt-1 border-b border-gray-100 pb-3">
+                  <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Status</span>
+                  <span className={`text-[10px] font-bold uppercase tracking-widest ${spot.currentBid === 0 ? "text-gray-900" : "text-gray-900"}`}>
                     {spot.currentBid === 0 ? "Available" : `$${spot.currentBid}`}
                   </span>
                 </div>
 
                 <button 
                   onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
-                  className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-md hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
+                  className="w-full bg-black hover:bg-gray-900 text-white font-semibold py-2 px-4 rounded text-xs transition-colors flex items-center justify-center gap-2 tracking-wide"
                 >
                   {spot.currentBid === 0 ? (
-                    <>Claim for $10 ⚡️</>
+                    <>Claim for $10</>
                   ) : (
-                    <>Outbid 🚀</>
+                    <>Outbid</>
                   )}
                 </button>
               </div>
