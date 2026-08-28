@@ -9,25 +9,25 @@ export default function Home() {
     <div className="min-h-screen bg-[#F8F9FA] text-[#0F172A] font-sans selection:bg-blue-100">
       
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 max-w-5xl mx-auto w-full">
-        <div className="font-bold text-xl tracking-tight">BrandMyCharger <span className="text-blue-600">🔌</span></div>
+      <header className="flex items-center justify-between px-4 md:px-6 py-4 max-w-5xl mx-auto w-full">
+        <div className="font-bold text-lg md:text-xl tracking-tight truncate mr-2">BrandMyCharger <span className="text-blue-600">🔌</span></div>
         <a 
           href="#spots" 
-          className="bg-black text-white px-5 py-2.5 rounded-full font-bold shadow-md shadow-black/20 hover:scale-105 active:scale-95 transition-all text-sm flex items-center gap-1.5"
+          className="bg-black text-white px-3 py-2 md:px-5 md:py-2.5 rounded-full font-bold shadow-md shadow-black/20 hover:scale-105 active:scale-95 transition-all text-xs md:text-sm flex items-center gap-1.5 shrink-0"
         >
           Claim a slot for $10 ⚡️
         </a>
       </header>
 
-      <main className="flex flex-col items-center flex-1 px-6 max-w-5xl mx-auto w-full mt-2">
+      <main className="flex flex-col items-center flex-1 px-4 md:px-6 max-w-5xl mx-auto w-full mt-2">
         {/* Stats */}
         <LiveStats />
 
         {/* Hero Copy */}
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-2 mt-4">
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-center mb-2 mt-4">
           Your brand, on <span className="text-blue-600">my Charger</span>.
         </h1>
-        <p className="text-gray-500 font-medium text-center bg-white/50 backdrop-blur-sm px-4 py-1 rounded-full mb-10">
+        <p className="text-gray-500 font-medium text-center bg-white/50 backdrop-blur-sm px-4 py-1 rounded-full mb-8 text-xs md:text-sm">
           <span className="font-bold text-black">10</span> limited spots · live auction, highest bidder gets the spot
         </p>
 

@@ -115,10 +115,10 @@ function SuccessForm() {
   }
 
   return (
-    <div className="max-w-lg mx-auto bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-gray-100 mt-20">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-extrabold tracking-tight mb-2">Payment Successful! 🎉</h1>
-        <p className="text-gray-500 font-medium">You now own the spot. Let's add your brand details.</p>
+    <div className="w-full max-w-lg mx-auto bg-white rounded-3xl shadow-xl p-6 md:p-10 border border-gray-100 mt-10 md:mt-20">
+      <div className="text-center mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Payment Successful! 🎉</h1>
+        <p className="text-gray-500 font-medium text-sm md:text-base">You now own the spot. Let's add your brand details.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">

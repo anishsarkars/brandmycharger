@@ -63,26 +63,28 @@ export default function SpotList() {
       </div>
 
       <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
-        {/* Table Header */}
-        <div className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase tracking-wider">
-          <div className="col-span-4">Spot</div>
-          <div className="col-span-2 text-center">Size</div>
-          <div className="col-span-3">Held by</div>
-          <div className="col-span-3 text-right">Current bid</div>
-        </div>
+        <div className="overflow-x-auto w-full">
+          <div className="min-w-[650px]">
+            {/* Table Header */}
+            <div className="grid grid-cols-12 gap-4 px-6 py-4 border-b border-gray-100 text-xs font-bold text-gray-500 uppercase tracking-wider">
+              <div className="col-span-4">Spot</div>
+              <div className="col-span-2 text-center">Size</div>
+              <div className="col-span-3">Held by</div>
+              <div className="col-span-3 text-right">Current bid</div>
+            </div>
 
-        {/* Table Body */}
-        <div className="divide-y divide-gray-100">
-          {loading ? (
-            <div className="p-12 text-center text-gray-400 font-medium animate-pulse">Loading live bids...</div>
-          ) : spots.length === 0 ? (
-            <div className="p-12 text-center text-gray-400 font-medium">No spots available.</div>
-          ) : (
-            spots.map((spot, index) => (
-              <div 
-                key={spot.id} 
-                className="grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-gray-50 transition-colors group"
-              >
+            {/* Table Body */}
+            <div className="divide-y divide-gray-100">
+              {loading ? (
+                <div className="p-12 text-center text-gray-400 font-medium animate-pulse">Loading live bids...</div>
+              ) : spots.length === 0 ? (
+                <div className="p-12 text-center text-gray-400 font-medium">No spots available.</div>
+              ) : (
+                spots.map((spot, index) => (
+                  <div 
+                    key={spot.id} 
+                    className="grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-gray-50 transition-colors group"
+                  >
                 {/* Spot Info */}
                 <div className="col-span-4 flex items-center gap-4">
                   <div className="w-8 h-8 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center font-bold text-sm shrink-0">
@@ -148,6 +150,8 @@ export default function SpotList() {
               </div>
             ))
           )}
+        </div>
+          </div>
         </div>
       </div>
     </div>
