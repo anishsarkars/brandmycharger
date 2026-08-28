@@ -233,31 +233,43 @@ export default function ChargerModel() {
               zIndexRange={[100, 0]}
               distanceFactor={2}
             >
-              <div className="bg-white/95 backdrop-blur-md rounded shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-200/60 p-4 pointer-events-auto transform -translate-y-16 w-[200px] transition-opacity">
-                <div className="flex justify-between items-start mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${spot.bidder ? 'bg-red-500 animate-pulse' : 'bg-black'}`}></div>
-                    <span className="font-semibold text-gray-900 text-sm truncate leading-tight tracking-tight">
-                      {spot.name}
-                    </span>
-                  </div>
-                </div>
+              <div className="bg-white/95 backdrop-blur-md rounded shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-200/60 p-4 pointer-events-none select-none transform -translate-y-16 w-[200px] transition-opacity flex flex-col items-center">
                 
-                <div className="flex items-center justify-between mb-4 mt-1 border-b border-gray-100 pb-3">
-                  <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Status</span>
-                  <span className={`text-[10px] font-bold uppercase tracking-widest ${spot.currentBid === 0 ? "text-gray-900" : "text-gray-900"}`}>
-                    {spot.currentBid === 0 ? "Available" : `$${spot.currentBid}`}
-                  </span>
-                </div>
+                {spot.bidder ? (
+                  <div className="flex flex-col items-center mb-3">
+                    {spot.logo ? (
+                      <div className="w-12 h-12 bg-white rounded flex items-center justify-center border border-gray-100 overflow-hidden mb-2 shadow-sm">
+                        <img src={spot.logo} alt={spot.bidder} className="w-full h-full object-contain" />
+                      </div>
+                    ) : (
+                      <div className="w-12 h-12 bg-black text-white rounded flex items-center justify-center font-bold text-lg mb-2 shadow-sm">
+                        {spot.bidder.charAt(0)}
+                      </div>
+                    )}
+                    <span className="font-bold text-gray-900 text-sm truncate leading-tight tracking-tight max-w-full">
+                      {spot.bidder}
+                    </span>
+                    <span className="text-[10px] text-gray-400 font-semibold tracking-wide mt-0.5">{spot.name}</span>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center mb-3 text-center">
+                    <span className="text-emerald-500 font-black text-sm tracking-widest uppercase mb-1">
+                      Available
+                    </span>
+                    <span className="text-[10px] text-gray-400 font-semibold tracking-wide">{spot.name}</span>
+                  </div>
+                )}
+                
+                <div className="w-full border-t border-gray-100 mb-3"></div>
 
                 <button 
                   onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
-                  className="w-full bg-black hover:bg-gray-900 text-white font-semibold py-2 px-4 rounded text-xs transition-colors flex items-center justify-center gap-2 tracking-wide"
+                  className="pointer-events-auto w-full bg-black hover:bg-gray-900 text-white font-semibold py-2 px-4 rounded text-xs transition-colors flex items-center justify-center gap-2 tracking-wide"
                 >
                   {spot.currentBid === 0 ? (
                     <>Claim for $5</>
                   ) : (
-                    <>Outbid</>
+                    <>Outbid (${spot.currentBid + 1}+)</>
                   )}
                 </button>
               </div>
