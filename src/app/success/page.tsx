@@ -11,6 +11,7 @@ function SuccessForm() {
 
   const [brandName, setBrandName] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
+  const [logoUrl, setLogoUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -19,10 +20,6 @@ function SuccessForm() {
     e.preventDefault();
     if (!brandName) {
       setError("Brand Name is required.");
-      return;
-    }
-    if (!websiteUrl) {
-      setError("Website URL is required to fetch your logo.");
       return;
     }
 
@@ -37,6 +34,7 @@ function SuccessForm() {
           bidId,
           brandName,
           websiteUrl,
+          logoUrl,
         }),
       });
 
@@ -101,16 +99,26 @@ function SuccessForm() {
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-gray-700 mb-2">Website URL <span className="text-red-500">*</span></label>
+          <label className="block text-sm font-bold text-gray-700 mb-2">Website URL</label>
           <input 
             type="url" 
             value={websiteUrl}
             onChange={e => setWebsiteUrl(e.target.value)}
             className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
             placeholder="https://acme.com"
-            required
           />
-          <p className="text-xs text-gray-400 font-medium mt-2">We will automatically fetch your logo from this website.</p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-bold text-gray-700 mb-2">Logo URL (Optional)</label>
+          <input 
+            type="url" 
+            value={logoUrl}
+            onChange={e => setLogoUrl(e.target.value)}
+            className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
+            placeholder="https://acme.com/logo.png"
+          />
+          <p className="text-xs text-gray-400 font-medium mt-2">Provide a direct link to your logo image.</p>
         </div>
 
         {error && <p className="text-red-500 text-sm font-bold text-center mt-4">{error}</p>}

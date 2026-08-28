@@ -3,9 +3,9 @@ import prisma from "@/lib/prisma";
 
 export async function PATCH(request: Request) {
   try {
-    const { bidId, brandName, websiteUrl } = await request.json();
+    const { bidId, brandName, websiteUrl, logoUrl } = await request.json();
 
-    if (!bidId || !brandName || !websiteUrl) {
+    if (!bidId || !brandName) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
@@ -18,25 +18,13 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Bid not found" }, { status: 404 });
     }
 
-    // Extract domain from URL
-    let domain = "";
-    try {
-      const url = new URL(websiteUrl);
-      domain = url.hostname;
-    } catch (e) {
-      domain = websiteUrl.replace(/^https?:\/\//, '').split('/')[0];
-    }
-    
-    // Automatically generate logo URL via Clearbit
-    const autoLogoUrl = domain ? `https://logo.clearbit.com/${domain}` : "";
-
     // Update the bidder information
     const updatedBidder = await prisma.bidder.update({
       where: { id: bid.bidderId },
       data: {
         brandName,
         websiteUrl,
-        logoUrl: autoLogoUrl,
+        logoUrl,
       }
     });
 
