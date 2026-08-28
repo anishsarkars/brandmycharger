@@ -6,37 +6,37 @@ import FAQ from "@/components/FAQ";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#0F172A] font-sans selection:bg-blue-100">
+    <div className="min-h-screen bg-white text-black font-sans selection:bg-gray-200">
       
       {/* Header */}
-      <header className="flex items-center justify-between px-4 md:px-6 py-4 max-w-5xl mx-auto w-full">
-        <div className="font-bold text-lg md:text-xl tracking-tight truncate mr-2">BrandMyCharger <span className="text-blue-600">🔌</span></div>
+      <header className="flex items-center justify-between px-6 md:px-8 py-6 max-w-5xl mx-auto w-full border-b border-gray-100">
+        <div className="font-extrabold text-lg md:text-xl tracking-tighter mr-2">BrandMyCharger.</div>
         <a 
           href="#spots" 
-          className="bg-black text-white px-3 py-2 md:px-5 md:py-2.5 rounded-full font-bold shadow-md shadow-black/20 hover:scale-105 active:scale-95 transition-all text-xs md:text-sm flex items-center gap-1.5 shrink-0"
+          className="bg-black text-white px-4 py-2 text-xs font-semibold tracking-wide hover:bg-gray-900 transition-colors flex items-center"
         >
-          Claim a slot for $10 ⚡️
+          Claim a Spot
         </a>
       </header>
 
-      <main className="flex flex-col items-center flex-1 px-4 md:px-6 max-w-5xl mx-auto w-full mt-2">
+      <main className="flex flex-col items-center flex-1 px-6 md:px-8 max-w-5xl mx-auto w-full mt-12">
         {/* Stats */}
         <LiveStats />
 
         {/* Hero Copy */}
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-center mb-2 mt-4">
-          Your brand, on <span className="text-blue-600">my Charger</span>.
+        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-4 mt-6">
+          Your brand, on my Charger.
         </h1>
-        <p className="text-gray-500 font-medium text-center bg-white/50 backdrop-blur-sm px-4 py-1 rounded-full mb-8 text-xs md:text-sm">
-          <span className="font-bold text-black">10</span> limited spots · live auction, highest bidder gets the spot
+        <p className="text-gray-500 font-medium text-center max-w-lg mb-12 text-sm md:text-base leading-relaxed">
+          10 limited spots. Live auction. The highest bidder secures the space.
         </p>
 
         {/* 3D Model Area */}
-        <div className="w-full max-w-[600px] h-[400px] md:h-[500px] mx-auto mb-8 relative cursor-grab active:cursor-grabbing">
+        <div className="w-full max-w-[600px] h-[400px] md:h-[500px] mx-auto mb-16 relative cursor-grab active:cursor-grabbing">
           <ChargerScene />
         </div>
         
-        <div id="spots" className="w-full scroll-mt-8">
+        <div id="spots" className="w-full scroll-mt-12">
           <SpotList />
         </div>
 
@@ -45,9 +45,9 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="text-center py-12 text-sm text-gray-400 border-t border-gray-200 mt-12 bg-white/80 backdrop-blur-sm">
-        <p className="mb-2 text-black font-semibold">BrandMyCharger</p>
-        <p>This is a live auction experiment.</p>
+      <footer className="text-center py-16 text-xs text-gray-400 border-t border-gray-100 mt-20">
+        <p className="mb-2 text-gray-900 font-bold tracking-tight">BrandMyCharger</p>
+        <p>Live Auction Experiment.</p>
       </footer>
 
       <BidModal />

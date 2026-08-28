@@ -75,52 +75,48 @@ export default function BidModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl transform transition-all">
-        <h3 className="text-xl font-bold mb-2">Bid on {spotName}</h3>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-md px-4">
+      <div className="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl border border-gray-100 transform transition-all">
+        <h3 className="text-xl font-bold tracking-tight mb-2">Bid on {spotName}</h3>
         {currentBid === 0 ? (
-          <p className="text-gray-500 text-sm mb-6">
-            This spot is currently <span className="font-bold text-green-600">available</span>! Minimum starting bid is $10.
+          <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+            This asset is currently <span className="font-semibold text-gray-900">unclaimed</span>. Starting bid is $10.
           </p>
         ) : (
-          <p className="text-gray-500 text-sm mb-6">
-            The highest bid right now is <span className="font-bold text-black">${currentBid}</span>.
+          <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+            Highest recorded bid is <span className="font-semibold text-gray-900">${currentBid}</span>.
           </p>
         )}
         
-        <div className="mb-6">
-          <label className="block text-sm font-bold text-gray-700 mb-2">Your Bid Amount ($)</label>
+        <div className="mb-8">
+          <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Bid Amount ($)</label>
           <input 
             type="number"
             value={bidAmount}
             onChange={(e) => setBidAmount(e.target.value)}
-            className="w-full text-2xl font-black bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full text-3xl font-mono font-semibold border-b-2 border-gray-200 pb-2 focus:border-black focus:outline-none transition-colors rounded-none bg-transparent"
             min={minBid}
             step="1"
           />
-          {error && <p className="text-red-500 text-sm mt-2 font-medium">{error}</p>}
+          {error && <p className="text-red-500 text-xs mt-2 font-medium">{error}</p>}
         </div>
 
         <div className="flex gap-3">
           <button 
             disabled={isLoading}
             onClick={close}
-            className="flex-1 bg-gray-100 text-gray-700 font-bold py-3 rounded-full hover:bg-gray-200 transition-colors disabled:opacity-50"
+            className="flex-1 bg-white border border-gray-200 text-gray-900 font-semibold py-2.5 rounded hover:bg-gray-50 transition-colors disabled:opacity-50 text-sm"
           >
             Cancel
           </button>
           <button 
             disabled={isLoading}
             onClick={handleCheckout}
-            className="flex-1 bg-blue-600 text-white font-bold py-3 rounded-full hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30 disabled:opacity-50"
+            className="flex-1 bg-black text-white font-semibold py-2.5 rounded hover:bg-gray-900 transition-colors disabled:opacity-50 text-sm"
           >
-            {isLoading ? "Loading..." : "Continue"}
+            {isLoading ? "Processing..." : "Continue"}
           </button>
         </div>
-
-        <p className="text-xs text-gray-400 text-center mt-4">
-          You'll pay the displayed amount securely, then add your brand details on the confirmation page.
-        </p>
       </div>
     </div>
   );
