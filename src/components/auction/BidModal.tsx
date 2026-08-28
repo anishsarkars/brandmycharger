@@ -117,6 +117,10 @@ export default function BidModal() {
             {isLoading ? "Processing..." : "Continue"}
           </button>
         </div>
+
+        <p className="text-xs text-gray-400 text-center mt-5 leading-relaxed">
+          You'll pay the displayed amount in dodopayments, then add your brand details on the confirmation page.
+        </p>
       </div>
     </div>
   );
