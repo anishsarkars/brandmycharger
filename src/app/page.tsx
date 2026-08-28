@@ -10,7 +10,7 @@ export default function Home() {
     <div className="min-h-screen bg-white text-black font-sans selection:bg-gray-200">
       
       {/* Header */}
-      <header className="flex items-center justify-between px-6 md:px-8 py-6 max-w-5xl mx-auto w-full border-b border-gray-100">
+      <header className="flex items-center justify-between px-6 md:px-8 py-4 max-w-5xl mx-auto w-full border-b border-gray-100">
         <div className="font-extrabold text-lg md:text-xl tracking-tighter mr-2">BrandMyCharger.</div>
         <a 
           href="#spots" 
@@ -20,12 +20,12 @@ export default function Home() {
         </a>
       </header>
 
-      <main className="flex flex-col items-center flex-1 px-6 md:px-8 max-w-5xl mx-auto w-full mt-4">
+      <main className="flex flex-col items-center flex-1 px-6 md:px-8 max-w-5xl mx-auto w-full mt-2">
         {/* Stats */}
         <LiveStats />
 
         {/* Hero Copy */}
-        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-2 mt-4">
+        <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-2 mt-2">
           Your brand, on <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">my Charger.</span>
         </h1>
         <p className="text-gray-500 font-medium text-center max-w-lg mb-6 text-sm md:text-base leading-relaxed">
