@@ -139,15 +139,19 @@ function SpotMaterial({ spot, hoveredSpot, activeSpot }: any) {
 
   const textureToUse = logoTexture || textTexture;
 
+  const isHovered = hoveredSpot === spot.id || activeSpot === spot.id;
+
   return (
     <meshStandardMaterial 
       attach="material"
       map={textureToUse || undefined}
-      color={!textureToUse && (hoveredSpot === spot.id || activeSpot === spot.id) ? "#2563EB" : textureToUse ? "#ffffff" : "#9CA3AF"}
+      color={!textureToUse && isHovered ? "#2563EB" : textureToUse ? "#ffffff" : "#9CA3AF"}
+      emissive={isHovered ? (textureToUse ? "#4F46E5" : "#000000") : "#000000"}
+      emissiveIntensity={isHovered && textureToUse ? 0.4 : 0}
       polygonOffset
       polygonOffsetFactor={-1} 
       transparent
-      opacity={textureToUse ? 1 : 0.7}
+      opacity={textureToUse ? (isHovered ? 0.85 : 1) : 0.7}
       roughness={0.2}
     />
   );
