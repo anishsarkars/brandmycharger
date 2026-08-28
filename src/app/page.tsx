@@ -72,10 +72,10 @@ export default function Home() {
         href="https://cal.com/anishsarkar" 
         target="_blank" 
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 bg-white/95 backdrop-blur-sm shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-gray-100 px-5 py-3.5 rounded-2xl z-50 hover:-translate-y-1 transition-transform flex flex-col items-start gap-0.5 group"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-white/95 backdrop-blur-sm shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-gray-100 px-3 py-2 rounded-xl z-50 hover:-translate-y-1 transition-transform flex flex-col items-start gap-0 group"
       >
-        <span className="font-bold text-gray-900 text-sm tracking-tight">Need a website like this?</span>
-        <span className="text-gray-500 font-medium text-[13px]">Get it in 24hrs (Book call)</span>
+        <span className="font-bold text-gray-900 text-[11px] tracking-tight">Need a website like this?</span>
+        <span className="text-gray-500 font-medium text-[10px]">Get it in 24hrs (Book call)</span>
       </a>
     </div>
   );
