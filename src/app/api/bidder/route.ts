@@ -18,13 +18,26 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Bid not found" }, { status: 404 });
     }
 
+    // If no logo was uploaded, fallback to fetching the website's favicon
+    let finalLogoUrl = logoUrl;
+    if (!finalLogoUrl && websiteUrl) {
+      let domain = "";
+      try {
+        const url = new URL(websiteUrl);
+        domain = url.hostname;
+      } catch (e) {
+        domain = websiteUrl.replace(/^https?:\/\//, '').split('/')[0];
+      }
+      finalLogoUrl = domain ? `https://s2.googleusercontent.com/s2/favicons?domain=${domain}&sz=256` : "";
+    }
+
     // Update the bidder information
     const updatedBidder = await prisma.bidder.update({
       where: { id: bid.bidderId },
       data: {
         brandName,
         websiteUrl,
-        logoUrl: logoUrl || "",
+        logoUrl: finalLogoUrl,
       }
     });
 
