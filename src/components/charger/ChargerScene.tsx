@@ -8,7 +8,7 @@ import ChargerModel from "./ChargerModel";
 export default function ChargerScene() {
   return (
     <Canvas shadows className="w-full h-full" gl={{ alpha: true }}>
-      <PerspectiveCamera makeDefault position={[-1.8, 1.2, 2.2]} fov={35} />
+      <PerspectiveCamera makeDefault position={[-1.8, 1.2, 2.2]} fov={24} />
       
       <ambientLight intensity={0.5} />
       <directionalLight 
