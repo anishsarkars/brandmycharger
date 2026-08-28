@@ -32,6 +32,7 @@ export default function FAQ() {
         {faqs.map((faq, index) => (
           <div key={index} className="border-b border-gray-200">
             <button 
+              suppressHydrationWarning
               onClick={() => toggle(index)}
               className="w-full py-5 flex justify-between items-center text-left hover:bg-gray-50 transition-colors px-4 group"
             >
