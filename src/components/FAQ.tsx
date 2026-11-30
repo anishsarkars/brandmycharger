@@ -4,16 +4,20 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "What is this?",
-    answer: "This is a live auction. You can claim one of the premium advertising spots on our charger. The highest bidder for a spot gets to place their brand's logo and a link to their website directly on the charger."
+    question: "What is BrandMyCharger?",
+    answer: "BrandMyCharger is building an on-chain marketplace for real-world advertising, where ad spaces are tokenized, auctioned, and traded through smart contracts. Each spot on the charger represents a real-world placement you can claim, showcase, and trade."
   },
   {
-    question: "How do I get my logo on the charger?",
-    answer: "Click on any available or occupied spot on the charger or in the list below it. If it's available, the minimum bid is $5. If it's occupied, you must bid at least $1 more than the current bid. After payment, you'll be redirected to upload your logo and website link."
+    question: "How do tokenized ad spaces work?",
+    answer: "Each physical ad space is represented as a digital asset with transparent ownership and pricing. Brands and advertisers can bid in live auctions to acquire a spot, display their logo and link, or trade the ad space through smart contracts."
+  },
+  {
+    question: "How do I claim or outbid a spot?",
+    answer: "Click on any available or occupied spot on the charger or in the list above. Available spots start at $5, and occupied spots require bidding at least $1 more than the current highest bid. After checkout, you can upload your brand logo and website link."
   },
   {
     question: "What happens if someone outbids me?",
-    answer: "If someone outbids you, their logo and link will instantly replace yours on the charger. This is an ongoing live auction, so keep an eye on your spot!"
+    answer: "When a higher bid settles, ownership and display rights for that ad space transfer to the new highest bidder, updating the logo and link on the charger in real time."
   }
 ];
 
@@ -43,7 +47,7 @@ export default function FAQ() {
             </button>
             <div 
               className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                openIndex === index ? "max-h-40 pb-6 opacity-100" : "max-h-0 opacity-0"
+                openIndex === index ? "max-h-60 pb-6 opacity-100" : "max-h-0 opacity-0"
               }`}
             >
               <p className="text-gray-500 leading-relaxed text-sm pr-8">

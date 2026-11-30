@@ -57,7 +57,7 @@ export default function SpotList() {
   return (
     <div className="w-full max-w-4xl mx-auto space-y-4">
       <div className="flex items-center gap-4 mb-4">
-        <h2 className="text-xl font-bold tracking-tight">Spots</h2>
+        <h2 className="text-xl font-bold tracking-tight">Tokenized Ad Spaces</h2>
       </div>
 
       <div className="bg-white border-y md:border md:rounded-lg border-gray-200 overflow-hidden">

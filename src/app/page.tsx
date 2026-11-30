@@ -26,10 +26,10 @@ export default function Home() {
 
         {/* Hero Copy */}
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-center mb-2 mt-2">
-          Your brand, on <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">my Charger.</span>
+          Real-world ads, <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">on-chain.</span>
         </h1>
-        <p className="text-gray-500 font-medium text-center max-w-lg mb-6 text-sm md:text-base leading-relaxed">
-          10 limited spots. Live auction. The highest bidder secures the space.
+        <p className="text-gray-500 font-medium text-center max-w-xl mb-6 text-sm md:text-base leading-relaxed">
+          An on-chain marketplace for real-world advertising, where ad spaces are tokenized, auctioned, and traded through smart contracts.
         </p>
 
         {/* 3D Model Area with Ad Slots */}
@@ -66,7 +66,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="text-center py-16 text-xs text-gray-400 border-t border-gray-100 mt-20">
         <p className="mb-2 text-gray-900 font-bold tracking-tight">BrandMyCharger</p>
-        <p>Live Auction Experiment.</p>
+        <p>On-chain marketplace for tokenized real-world advertising.</p>
       </footer>
 
       <BidModal />

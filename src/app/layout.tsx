@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your brand, on my Charger",
-  description: "Live auction for premium ad space on our charger. Highest bidder gets the spot.",
+  title: "BrandMyCharger — On-Chain Marketplace for Real-World Advertising",
+  description: "An on-chain marketplace for real-world advertising, where ad spaces are tokenized, auctioned, and traded through smart contracts.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
