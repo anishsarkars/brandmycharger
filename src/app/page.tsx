@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ChargerScene from "@/components/charger/ChargerScene";
 import SpotList from "@/components/auction/SpotList";
 import BidModal from "@/components/auction/BidModal";
@@ -11,7 +12,17 @@ export default function Home() {
       
       {/* Header */}
       <header className="flex items-center justify-between px-6 md:px-8 py-4 max-w-5xl mx-auto w-full border-b border-gray-100">
-        <div className="font-extrabold text-lg md:text-xl tracking-tighter mr-2">BrandMyCharger.</div>
+        <div className="flex items-center gap-2.5 mr-2">
+          <Image
+            src="/logo.png"
+            alt="BrandMyCharger logo"
+            width={32}
+            height={32}
+            className="w-7 h-7 md:w-8 md:h-8 object-contain"
+            priority
+          />
+          <span className="font-extrabold text-lg md:text-xl tracking-tighter">BrandMyCharger.</span>
+        </div>
         <a 
           href="#spots" 
           className="bg-black text-white px-4 py-2 text-xs font-semibold tracking-wide hover:bg-gray-900 transition-colors flex items-center"
@@ -65,7 +76,16 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="text-center py-16 text-xs text-gray-400 border-t border-gray-100 mt-20">
-        <p className="mb-2 text-gray-900 font-bold tracking-tight">BrandMyCharger</p>
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <Image
+            src="/logo.png"
+            alt="BrandMyCharger logo"
+            width={20}
+            height={20}
+            className="w-5 h-5 object-contain"
+          />
+          <p className="text-gray-900 font-bold tracking-tight">BrandMyCharger</p>
+        </div>
         <p>On-chain marketplace for tokenized real-world advertising.</p>
       </footer>
 
