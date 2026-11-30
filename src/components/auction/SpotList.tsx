@@ -20,51 +20,62 @@ export default function SpotList() {
   const [spots, setSpots] = useState<SpotData[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchSpots = async () => {
-    try {
-      const res = await fetch('/api/spots');
-      if (res.ok) {
-        const data = await res.json();
-        setSpots(data);
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchSpots();
+    const fetchSpots = async () => {
+      try {
+        const res = await fetch("/api/spots");
+        if (res.ok) {
+          const data = await res.json();
+          setSpots(data);
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void fetchSpots();
     // Poll every 5 seconds for real-time updates
     const interval = setInterval(fetchSpots, 5000);
     return () => clearInterval(interval);
   }, []);
 
-  const handleCheckout = (spotId: string, currentBid: number, spotName: string) => {
-    // We pass the string ID now since the DB uses cuid strings like spot_1
+  const handleCheckout = (
+    spotId: string,
+    currentBid: number,
+    spotName: string
+  ) => {
     window.dispatchEvent(
       new CustomEvent("openBidModal", {
         detail: {
           spotId,
           currentBid,
-          spotName
-        }
+          spotName,
+        },
       })
     );
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-4">
-      <div className="flex items-center gap-4 mb-4">
-        <h2 className="text-xl font-bold tracking-tight">Tokenized Ad Spaces</h2>
+    <div className="w-full max-w-4xl mx-auto space-y-5">
+      <div className="flex items-end justify-between gap-4 mb-4">
+        <div>
+          <p className="text-[11px] font-medium text-[#f5efe2]/55 uppercase tracking-[0.16em] mb-1">
+            Live On-Chain Ledger
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl tracking-[-0.01em] text-[#f5efe2]">
+            Tokenized Ad Spaces
+          </h2>
+        </div>
+        <span className="text-xs text-[#f5efe2]/50 font-mono">10 Spots</span>
       </div>
 
-      <div className="bg-white border-y md:border md:rounded-lg border-gray-200 overflow-hidden">
+      <div className="bg-black/60 backdrop-blur-md border border-[#f5efe2]/15 rounded-2xl overflow-hidden">
         <div className="overflow-x-auto w-full">
           <div className="min-w-[650px]">
             {/* Table Header */}
-            <div className="grid grid-cols-12 gap-4 px-6 py-3 border-b border-gray-200 text-[10px] font-bold text-gray-400 uppercase tracking-widest bg-gray-50/50">
+            <div className="grid grid-cols-12 gap-4 px-6 py-3.5 border-b border-[#f5efe2]/15 text-[10px] font-medium text-[#f5efe2]/50 uppercase tracking-[0.16em] bg-[#f5efe2]/[0.03]">
               <div className="col-span-4">Spot</div>
               <div className="col-span-2 text-center">Size</div>
               <div className="col-span-3">Owner</div>
@@ -72,27 +83,31 @@ export default function SpotList() {
             </div>
 
             {/* Table Body */}
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-[#f5efe2]/10">
               {loading ? (
-                <div className="p-12 text-center text-gray-400 font-medium animate-pulse text-sm">Syncing Ledger...</div>
+                <div className="p-12 text-center text-[#f5efe2]/50 font-medium animate-pulse text-sm">
+                  Syncing Ledger...
+                </div>
               ) : spots.length === 0 ? (
-                <div className="p-12 text-center text-gray-400 font-medium text-sm">No assets available.</div>
+                <div className="p-12 text-center text-[#f5efe2]/50 font-medium text-sm">
+                  No assets available.
+                </div>
               ) : (
                 spots.map((spot, index) => (
-                  <div 
-                    key={spot.id} 
-                    className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 transition-colors group"
+                  <div
+                    key={spot.id}
+                    className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-[#f5efe2]/[0.04] transition-colors group"
                   >
                     {/* Spot Info */}
                     <div className="col-span-4 flex items-center gap-3">
-                      <div className="text-gray-400 font-mono text-xs w-4">
+                      <div className="text-[#f5efe2]/40 font-mono text-xs w-4">
                         {index + 1 < 10 ? `0${index + 1}` : index + 1}
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 text-sm leading-tight tracking-tight">
+                        <h3 className="font-medium text-[#f5efe2] text-sm leading-tight tracking-tight">
                           {spot.name}
                         </h3>
-                        <p className="text-gray-400 text-xs mt-0.5 truncate max-w-[180px]">
+                        <p className="text-[#f5efe2]/45 text-xs mt-0.5 truncate max-w-[180px]">
                           {spot.description}
                         </p>
                       </div>
@@ -100,7 +115,7 @@ export default function SpotList() {
 
                     {/* Size */}
                     <div className="col-span-2 flex items-center justify-center">
-                      <span className="text-gray-400 text-[10px] font-bold tracking-widest uppercase">
+                      <span className="text-[#f5efe2]/50 text-[10px] font-medium tracking-[0.16em] uppercase">
                         {spot.name.includes("Premium") ? "Lrg" : "Med"}
                       </span>
                     </div>
@@ -110,32 +125,43 @@ export default function SpotList() {
                       {spot.bidder ? (
                         <>
                           {spot.logo ? (
-                            <div className="w-6 h-6 bg-gray-50 shrink-0 overflow-hidden relative border border-gray-100">
-                              <Image src={spot.logo} alt={spot.bidder} layout="fill" objectFit="contain" />
+                            <div className="w-6 h-6 bg-[#f5efe2]/10 rounded shrink-0 overflow-hidden relative border border-[#f5efe2]/20">
+                              <Image
+                                src={spot.logo}
+                                alt={spot.bidder}
+                                fill
+                                className="object-contain"
+                              />
                             </div>
                           ) : (
-                            <div className="w-6 h-6 bg-black text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                            <div className="w-6 h-6 bg-[#f5efe2] text-[#151510] rounded flex items-center justify-center font-bold text-[10px] shrink-0">
                               {spot.bidder.charAt(0)}
                             </div>
                           )}
-                          <span className="font-medium text-gray-900 text-sm truncate tracking-tight">{spot.bidder}</span>
+                          <span className="font-medium text-[#f5efe2] text-sm truncate tracking-tight">
+                            {spot.bidder}
+                          </span>
                         </>
                       ) : (
-                        <span className="text-gray-400 text-xs tracking-tight">Available</span>
+                        <span className="text-[#f5efe2]/40 text-xs tracking-tight">
+                          Available
+                        </span>
                       )}
                     </div>
 
                     {/* Current Bid & Action */}
-                    <div className="col-span-3 flex items-center justify-end gap-6">
+                    <div className="col-span-3 flex items-center justify-end gap-5">
                       <div className="text-right">
-                        <div className="font-mono font-semibold text-sm text-gray-900">
+                        <div className="font-mono font-semibold text-sm text-[#f5efe2]">
                           ${spot.currentBid === 0 ? spot.minimumBid : spot.currentBid}
                         </div>
                       </div>
-                      
-                      <button 
-                        onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
-                        className="bg-black text-white hover:bg-gray-800 font-semibold py-1.5 px-4 rounded text-xs transition-colors shrink-0 tracking-wide"
+
+                      <button
+                        onClick={() =>
+                          handleCheckout(spot.id, spot.currentBid, spot.name)
+                        }
+                        className="bg-[#f5efe2] text-[#151510] hover:-translate-y-0.5 font-semibold py-1.5 px-4 rounded-full text-xs transition-transform shrink-0 tracking-wide"
                       >
                         {spot.currentBid === 0 ? "Claim" : "Outbid"}
                       </button>

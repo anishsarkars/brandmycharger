@@ -10,7 +10,7 @@ export default function LiveStats() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await fetch('/api/stats');
+        const res = await fetch("/api/stats");
         if (res.ok) {
           const data = await res.json();
           setStats(data);
@@ -22,15 +22,15 @@ export default function LiveStats() {
       }
     };
 
-    fetchStats();
+    void fetchStats();
     const interval = setInterval(fetchStats, 5000);
-    
-    // Fake active users fluctuation
+
+    // Subtle active viewers fluctuation
     const activeInterval = setInterval(() => {
-      setFakeActive(prev => {
+      setFakeActive((prev) => {
         const change = Math.random() > 0.5 ? 1 : -1;
         const next = prev + change;
-        return next < 12 ? 12 : (next > 45 ? 45 : next);
+        return next < 12 ? 12 : next > 45 ? 45 : next;
       });
     }, 4500);
 
@@ -43,16 +43,16 @@ export default function LiveStats() {
   if (loading) return null;
 
   return (
-    <div className="flex items-center text-xs md:text-sm font-semibold mb-6 text-gray-500 uppercase tracking-widest border border-gray-100 rounded-full px-4 py-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.03)] bg-white">
+    <div className="inline-flex items-center text-[11px] md:text-xs font-medium text-[#f5efe2]/70 uppercase tracking-[0.16em] border border-[#f5efe2]/20 rounded-full px-4 py-1.5 bg-black/55 backdrop-blur-md">
       <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span className="text-gray-900 font-bold">{fakeActive}</span> Active
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="text-[#f5efe2] font-semibold">{fakeActive}</span> Active
       </div>
-      
-      <div className="w-px h-3 bg-gray-200 mx-4"></div>
-      
+
+      <div className="w-px h-3 bg-[#f5efe2]/25 mx-4" />
+
       <div className="flex items-center gap-1.5">
-        <span className="text-emerald-600 font-bold">${stats.total}+</span> Vol
+        <span className="text-emerald-400 font-semibold">${stats.total}+</span> Vol
       </div>
     </div>
   );

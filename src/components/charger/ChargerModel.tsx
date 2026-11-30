@@ -243,24 +243,24 @@ export default function ChargerModel() {
               zIndexRange={[100, 0]}
               distanceFactor={2}
             >
-              <div className="bg-white/95 backdrop-blur-md rounded-md shadow-[0_4px_24px_rgba(0,0,0,0.1)] border border-gray-100 p-4 pointer-events-none select-none transform -translate-y-16 w-[200px] transition-opacity">
+              <div className="bg-[#0d0d0b]/95 backdrop-blur-md rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] border border-[#f5efe2]/20 p-4 pointer-events-none select-none transform -translate-y-16 w-[200px] transition-opacity text-[#f5efe2]">
                 
                 {spot.bidder ? (
                   <>
                     <div className="flex items-center gap-2 mb-3">
-                      <div className="w-1.5 h-1.5 rounded-full shrink-0 bg-red-500 animate-pulse"></div>
-                      <span className="font-bold text-gray-900 text-sm truncate leading-tight tracking-tight">
+                      <div className="w-1.5 h-1.5 rounded-full shrink-0 bg-red-400 animate-pulse"></div>
+                      <span className="font-semibold text-[#f5efe2] text-sm truncate leading-tight tracking-tight">
                         {spot.name}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between mb-4 mt-1 border-b border-gray-50 pb-3">
-                      <span className="bg-gray-100 text-gray-400 font-bold text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm">Status</span>
-                      <div className="flex items-center gap-1.5 bg-gray-100 px-2 py-0.5 rounded-sm">
+                    <div className="flex items-center justify-between mb-4 mt-1 border-b border-[#f5efe2]/15 pb-3">
+                      <span className="bg-[#f5efe2]/10 text-[#f5efe2]/55 font-medium text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm">Status</span>
+                      <div className="flex items-center gap-1.5 bg-[#f5efe2]/10 px-2 py-0.5 rounded-sm">
                         {spot.logo ? (
                           <img src={spot.logo} alt={spot.bidder} className="w-3 h-3 object-contain" />
                         ) : null}
-                        <span className="text-gray-900 font-bold text-[10px] uppercase tracking-widest truncate max-w-[70px]">
+                        <span className="text-[#f5efe2] font-semibold text-[10px] uppercase tracking-widest truncate max-w-[70px]">
                           {spot.bidder}
                         </span>
                       </div>
@@ -269,15 +269,15 @@ export default function ChargerModel() {
                 ) : (
                   <>
                     <div className="flex items-center gap-2 mb-3">
-                      <div className="w-1.5 h-1.5 rounded-full shrink-0 bg-black"></div>
-                      <span className="font-bold text-gray-900 text-sm truncate leading-tight tracking-tight">
+                      <div className="w-1.5 h-1.5 rounded-full shrink-0 bg-[#f5efe2]"></div>
+                      <span className="font-semibold text-[#f5efe2] text-sm truncate leading-tight tracking-tight">
                         {spot.name}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between mb-4 mt-1 border-b border-gray-50 pb-3">
-                      <span className="bg-gray-100 text-gray-400 font-bold text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm">Status</span>
-                      <span className="bg-gray-100 text-gray-900 font-bold text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm">
+                    <div className="flex items-center justify-between mb-4 mt-1 border-b border-[#f5efe2]/15 pb-3">
+                      <span className="bg-[#f5efe2]/10 text-[#f5efe2]/55 font-medium text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm">Status</span>
+                      <span className="bg-[#f5efe2]/10 text-[#f5efe2] font-semibold text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-sm">
                         Available
                       </span>
                     </div>
@@ -286,7 +286,7 @@ export default function ChargerModel() {
 
                 <button 
                   onClick={() => handleCheckout(spot.id, spot.currentBid, spot.name)}
-                  className="pointer-events-auto w-full bg-black hover:bg-gray-900 text-white font-semibold py-2 px-4 rounded text-xs transition-colors flex items-center justify-center gap-2 tracking-wide"
+                  className="pointer-events-auto w-full bg-[#f5efe2] hover:opacity-90 text-[#151510] font-semibold py-2 px-4 rounded-full text-xs transition-opacity flex items-center justify-center gap-2 tracking-wide"
                 >
                   {spot.currentBid === 0 ? (
                     <>Claim for $5</>
